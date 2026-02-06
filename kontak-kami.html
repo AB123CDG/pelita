@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smk Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .dropdown-menu {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: none;
+        }
+
+        .dropdown-item {
+            color: #fff !important;
+        }
+
+        .dropdown-item:hover {
+            background: #ffc107;
+            color: #000 !important;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            max-width: 90%;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.05);
+            color: white;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .alert-custom {
+            border-radius: 10px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="jurusan.html">🎓 Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeri.html">📷 Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="berita.html">📰 Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestasi.html">🏆 Prestasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ekstrakurikuler.html">🎭 Ekstrakurikuler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="kontak-kami.html">📞 Kontak</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="daftar-online.html">📋 Daftar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="alumni.html">👥 Alumni</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <div class="header-section">
+            <h1>📞 Hubungi Kami</h1>
+            <p>Kirim Pertanyaan atau Saran Anda</p>
+        </div>
+
+        <div class="content-area">
+            <div class="row">
+                <div class="col-md-6" style="margin-bottom: 2rem;">
+                    <h2 class="section-title">📍 Informasi Kontak</h2>
+                    
+                    <div class="info-card">
+                        <h5 style="color: #667eea; font-weight: bold;">📍 Alamat</h5>
+                        <p>Jl. Pelita No. 1, Bandung, Jawa Barat 40000, Indonesia</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h5 style="color: #667eea; font-weight: bold;">📞 Telepon</h5>
+                        <p>Utama: (022) 123-4567</p>
+                        <p>Fax: (022) 765-4321</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h5 style="color: #667eea; font-weight: bold;">📧 Email</h5>
+                        <p>Email Umum: info@smkpelita.com</p>
+                        <p>Email Admin: admin@smkpelita.com</p>
+                        <p>Email Akademik: akademik@smkpelita.com</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h5 style="color: #667eea; font-weight: bold;">🕐 Jam Operasional</h5>
+                        <p>Senin - Jumat: 07:00 - 16:30</p>
+                        <p>Sabtu: 07:00 - 13:00</p>
+                        <p>Minggu & Hari Libur: Tutup</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h5 style="color: #667eea; font-weight: bold;">📱 Media Sosial Kami</h5>
+                        <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px;">
+                            <a href="https://www.facebook.com/smkpelita" target="_blank" style="color: #1877F2; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px;">
+                                👍 Facebook
+                            </a>
+                            <a href="https://www.instagram.com/smkpelita_official" target="_blank" style="color: #E1306C; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px;">
+                                📷 Instagram
+                            </a>
+                            <a href="https://www.youtube.com/@smkpelita" target="_blank" style="color: #FF0000; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px;">
+                                ▶️ YouTube
+                            </a>
+                            <a href="https://twitter.com/smkpelita" target="_blank" style="color: #1DA1F2; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px;">
+                                𝕏 Twitter
+                            </a>
+                            <a href="https://www.tiktok.com/@smkpelita" target="_blank" style="color: #000000; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px;">
+                                🎵 TikTok
+                            </a>
+                            <a href="https://wa.me/622123456789" target="_blank" style="color: #25D366; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px;">
+                                💬 WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h2 class="section-title">✉️ Formulir Kontak</h2>
+
+                    <form id="formKontak" method="POST" style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                        <div class="mb-3">
+                            <label for="nama" class="form-label">Nama Lengkap *</label>
+                            <input type="text" class="form-control" id="nama" name="nama" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="subjek" class="form-label">Subjek *</label>
+                            <input type="text" class="form-control" id="subjek" name="subjek" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="kategori" class="form-label">Kategori *</label>
+                            <select class="form-select" id="kategori" name="kategori" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="pertanyaan">Pertanyaan Umum</option>
+                                <option value="pendaftaran">Pendaftaran</option>
+                                <option value="akademik">Masalah Akademik</option>
+                                <option value="sarana">Sarana & Prasarana</option>
+                                <option value="layanan">Layanan Siswa</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pesan" class="form-label">Pesan *</label>
+                            <textarea class="form-control" id="pesan" name="pesan" rows="6" required style="resize: vertical;"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="setuju" required>
+                                <label class="form-check-label" for="setuju">
+                                    Saya setuju dengan kebijakan privasi
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit w-100">
+                            📨 Kirim Pesan
+                        </button>
+                    </form>
+
+                    <div id="successMessage" class="alert alert-success alert-custom" style="margin-top: 1rem; display: none;">
+                        ✅ Pesan Anda telah dikirim! Kami akan menghubungi Anda segera.
+                    </div>
+
+                    <div id="errorMessage" class="alert alert-danger alert-custom" style="margin-top: 1rem; display: none;">
+                        ❌ Terjadi kesalahan. Silahkan coba lagi.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 SMK Pelita Bandung | Desain: RPL SMK Pelita Bandung</p>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('formKontak').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulasi pengiriman
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Reset form
+            setTimeout(() => {
+                this.reset();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

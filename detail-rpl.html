@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Jurusan RPL - SMK Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #fff !important;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: white;
+        }
+
+        .container-detail {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header-detail {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .header-detail h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-detail p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content-detail {
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title span {
+            font-size: 2rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-left: 5px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .info-card strong {
+            color: #1a1a2e;
+        }
+
+        .badge-skill {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin: 8px 8px 8px 0;
+            font-weight: 600;
+        }
+
+        .list-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .curriculum-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .curriculum-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .curriculum-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .curriculum-table tr:hover {
+            background: #f5f7fa;
+        }
+
+        .testimonial {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-right: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            color: white;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .cta-button.secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .gallery-thumb {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-detail h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .content-detail {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-dark">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">🎓 SMK Pelita</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="jurusan.html">Jurusan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak-kami.html">Kontak</a></li>
+                    <li class="nav-item"><a class="nav-link" href="daftar-online.html">Daftar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="jurusan.html">Jurusan</a></li>
+                <li class="breadcrumb-item active">Rekayasa Perangkat Lunak</li>
+            </ol>
+        </nav>
+
+        <div class="container-detail">
+            <div class="header-detail">
+                <h1>💻 Rekayasa Perangkat Lunak (RPL)</h1>
+                <p>Membangun Profesional Programmer Masa Depan</p>
+            </div>
+
+            <div class="content-detail">
+                <!-- Informasi Umum -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>📌</span> Informasi Umum
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-card">
+                                <strong>Kepala Program:</strong><br>
+                                Ir. Ahmad Subandi, S.T, M.T
+                            </div>
+                            <div class="info-card">
+                                <strong>Durasi Studi:</strong><br>
+                                3 Tahun (6 Semester)
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-card">
+                                <strong>Kapasitas:</strong><br>
+                                120 Siswa/Tahun
+                            </div>
+                            <div class="info-card">
+                                <strong>Tingkat Kelulusan:</strong><br>
+                                98% (Tahun 2024)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deskripsi Program -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>📝</span> Deskripsi Program
+                    </div>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        Program Rekayasa Perangkat Lunak merupakan program unggulan yang mempersiapkan siswa untuk menjadi 
+                        programmer profesional dan software engineer berkompeten. Dengan kurikulum yang disesuaikan dengan 
+                        kebutuhan industri teknologi informasi terkini, siswa akan mendapatkan pengalaman praktis mengembangkan 
+                        aplikasi web, desktop, dan mobile menggunakan teknologi dan framework terbaru.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        Lulusan program ini siap bekerja di perusahaan teknologi, startup, atau bahkan membuka usaha sebagai 
+                        freelance developer dengan portfolio yang kuat.
+                    </p>
+                </div>
+
+                <!-- Tujuan Program -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>🎯</span> Tujuan Program
+                    </div>
+                    <div class="list-item">Menghasilkan programmer profesional yang menguasai berbagai bahasa pemrograman dan framework modern</div>
+                    <div class="list-item">Membekali siswa dengan kemampuan problem solving dan logical thinking yang kuat</div>
+                    <div class="list-item">Melatih siswa dalam metodologi pengembangan software profesional dan best practices</div>
+                    <div class="list-item">Mempersiapkan siswa untuk sertifikasi internasional di bidang teknologi informasi</div>
+                    <div class="list-item">Mengembangkan soft skills seperti teamwork, komunikasi, dan leadership</div>
+                </div>
+
+                <!-- Kompetensi Keahlian -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>🔧</span> Kompetensi Keahlian
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <span class="badge-skill">Pemrograman Web</span>
+                        <span class="badge-skill">Pemrograman Desktop</span>
+                        <span class="badge-skill">Pemrograman Mobile</span>
+                        <span class="badge-skill">Database Management</span>
+                        <span class="badge-skill">Cloud Computing</span>
+                        <span class="badge-skill">UI/UX Design</span>
+                        <span class="badge-skill">DevOps</span>
+                        <span class="badge-skill">API Development</span>
+                    </div>
+                </div>
+
+                <!-- Kurikulum -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>📚</span> Kurikulum & Mata Pelajaran
+                    </div>
+                    
+                    <h5 style="color: #667eea; margin-top: 1.5rem; font-weight: bold;">Kelas X (Tahun Pertama)</h5>
+                    <table class="curriculum-table">
+                        <tr>
+                            <th>Semester 1</th>
+                            <th>Semester 2</th>
+                        </tr>
+                        <tr>
+                            <td>Dasar Pemrograman (C++)</td>
+                            <td>Pemrograman Web Dasar (HTML, CSS)</td>
+                        </tr>
+                        <tr>
+                            <td>Algoritma & Logika</td>
+                            <td>JavaScript & DOM</td>
+                        </tr>
+                        <tr>
+                            <td>Sistem Operasi</td>
+                            <td>Database Dasar (MySQL)</td>
+                        </tr>
+                        <tr>
+                            <td>Jaringan Komputer</td>
+                            <td>Desain Grafis Dasar</td>
+                        </tr>
+                    </table>
+
+                    <h5 style="color: #667eea; margin-top: 1.5rem; font-weight: bold;">Kelas XI (Tahun Kedua)</h5>
+                    <table class="curriculum-table">
+                        <tr>
+                            <th>Semester 3</th>
+                            <th>Semester 4</th>
+                        </tr>
+                        <tr>
+                            <td>Pemrograman Web Lanjut (PHP)</td>
+                            <td>Framework Laravel</td>
+                        </tr>
+                        <tr>
+                            <td>Database Lanjut (Advanced SQL)</td>
+                            <td>Mobile Development (Java/Kotlin)</td>
+                        </tr>
+                        <tr>
+                            <td>OOP (Object Oriented Programming)</td>
+                            <td>API & REST Services</td>
+                        </tr>
+                        <tr>
+                            <td>Pemrograman Desktop (Java)</td>
+                            <td>Cloud Services (AWS/Azure)</td>
+                        </tr>
+                    </table>
+
+                    <h5 style="color: #667eea; margin-top: 1.5rem; font-weight: bold;">Kelas XII (Tahun Ketiga)</h5>
+                    <table class="curriculum-table">
+                        <tr>
+                            <th>Semester 5</th>
+                            <th>Semester 6</th>
+                        </tr>
+                        <tr>
+                            <td>Projek Akhir (Capstone)</td>
+                            <td>Magang Industri</td>
+                        </tr>
+                        <tr>
+                            <td>DevOps & CI/CD</td>
+                            <td>Professional Development</td>
+                        </tr>
+                        <tr>
+                            <td>Cybersecurity Basics</td>
+                            <td>Persiapan Sertifikasi</td>
+                        </tr>
+                        <tr>
+                            <td>Advanced Framework</td>
+                            <td>Industry Mentoring</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Peluang Karir -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>💼</span> Peluang Karir
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="list-item">Web Developer / Full Stack Developer</div>
+                            <div class="list-item">Mobile App Developer (Android/iOS)</div>
+                            <div class="list-item">Desktop Application Developer</div>
+                            <div class="list-item">Database Administrator</div>
+                            <div class="list-item">System Analyst</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="list-item">IT Consultant</div>
+                            <div class="list-item">Software Quality Assurance</div>
+                            <div class="list-item">DevOps Engineer</div>
+                            <div class="list-item">Freelance Developer</div>
+                            <div class="list-item">Startup Founder / Technical Co-founder</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Industri Partner -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>🏢</span> Mitra Industri
+                    </div>
+                    <p>Program RPL bekerja sama dengan perusahaan-perusahaan terkemuka:</p>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="info-card">
+                                <strong>PT Telkom Indonesia</strong><br>
+                                Magang & Job Placement
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-card">
+                                <strong>PT Bank Mandiri</strong><br>
+                                Financial Technology Training
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-card">
+                                <strong>PT Garuda Indonesia</strong><br>
+                                Aviation Software Development
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni -->
+                <div class="section">
+                    <div class="section-title">
+                        <span>⭐</span> Testimoni Alumni
+                    </div>
+                    <div class="testimonial">
+                        <p>"Kurikulum RPL sangat relevan dengan dunia kerja. Saya bisa langsung diterapkan saat magang dan sekarang bekerja sebagai Full Stack Developer di startup ternama."</p>
+                        <div class="testimonial-author">- Raden Wijaya, Lulusan 2023</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Guru-guru kami selalu update dengan teknologi terbaru. Saya bahkan berhasil membuat aplikasi mobile yang diunduh ribuan kali sebelum lulus sekolah."</p>
+                        <div class="testimonial-author">- Siti Aminah, Lulusan 2023</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Fasilitas lab yang lengkap dan modern membuat pembelajaran menjadi sangat praktis. Sekarang saya bekerja sebagai DevOps Engineer dengan gaji yang memuaskan."</p>
+                        <div class="testimonial-author">- Budi Santoso, Lulusan 2022</div>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="section" style="text-align: center; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 2rem; border-radius: 10px;">
+                    <h3 style="color: #1a1a2e; margin-bottom: 1.5rem;">Tertarik Bergabung dengan Program RPL?</h3>
+                    <a href="daftar-online.html" class="cta-button">📋 Daftar Sekarang</a>
+                    <a href="kontak-kami.html" class="cta-button secondary">📞 Hubungi Kami</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 SMK Pelita Bandung | Semua Hak Dilindungi</p>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

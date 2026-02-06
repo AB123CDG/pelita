@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Ekstrakurikuler - SMK Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #fff !important;
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            width: auto;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            max-width: 85%;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        .detail-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .detail-icon {
+            font-size: 4rem;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .detail-title {
+            flex: 1;
+        }
+
+        .detail-title h1 {
+            color: #1a1a2e;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .info-box p {
+            color: #1a1a2e;
+            font-size: 1.1rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .description-section {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #764ba2;
+        }
+
+        .description-section h2 {
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .description-section p {
+            color: #666;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .features-section {
+            margin-bottom: 2rem;
+        }
+
+        .features-section h2 {
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-item strong {
+            color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                max-width: 95%;
+                margin: 1rem auto;
+            }
+
+            .detail-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .detail-title h1 {
+                font-size: 1.8rem;
+            }
+
+            .info-box h3 {
+                font-size: 0.8rem;
+            }
+
+            .info-box p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Beranda</a>
+                    <a class="nav-link" href="ekstrakurikuler.html">← Kembali</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="header-section">
+            <h1>Detail Ekstrakurikuler</h1>
+            <p>Informasi lengkap tentang kegiatan ekstrakurikuler</p>
+        </div>
+
+        <div class="content-area">
+            <div class="detail-container" id="detailContent">
+                <!-- Content akan diisi oleh JavaScript -->
+                <div style="text-align: center; padding: 2rem;">
+                    <p style="color: #666;">Memuat data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2026 SMK Pelita Bandung. All rights reserved.</p>
+        <p>Desain: RPL SMK Pelita Bandung</p>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data ekstrakurikuler
+        const ekstrakurikulerData = {
+            osis: {
+                name: "OSIS",
+                icon: "🏢",
+                pembimbing: "Drs. Bambang Sutrisno",
+                jumlahAnggota: 35,
+                deskripsi: "Organisasi Siswa Intra Sekolah adalah organisasi utama siswa yang bertanggung jawab dalam mengorganisir berbagai kegiatan sekolah dan mengembangkan potensi kepemimpinan siswa.",
+                features: ["Kepemimpinan", "Organisasi", "Acara Sekolah", "Kerjasama Tim"]
+            },
+            pramuka: {
+                name: "Pramuka",
+                icon: "⛺",
+                pembimbing: "Ir. Siti Nurhaliza",
+                jumlahAnggota: 80,
+                deskripsi: "Gerakan Pramuka adalah organisasi kepramukaan yang membina generasi muda dengan nilai-nilai kepramukaan melalui berbagai kegiatan dan latihan rutin.",
+                features: ["Kepramukaan", "Camping", "Disiplin", "Petualangan"]
+            },
+            paskibra: {
+                name: "Paskibra",
+                icon: "🚩",
+                pembimbing: "Kapten Hendrik Wijaya",
+                jumlahAnggota: 45,
+                deskripsi: "Pasukan Pengibar Bendera adalah tim yang bertanggung jawab dalam upacara bendera dan merepresentasikan sekolah di berbagai acara formal.",
+                features: ["Upacara", "Disiplin", "Presisi", "Patriotisme"]
+            },
+            pmr: {
+                name: "PMR (Palang Merah Remaja)",
+                icon: "🩺",
+                pembimbing: "Ns. Ratna Dewi",
+                jumlahAnggota: 40,
+                deskripsi: "Palang Merah Remaja memberikan pelatihan first aid dan kesadaran kesehatan kepada siswa untuk menjadi relawan yang peduli dengan sesama.",
+                features: ["First Aid", "Kesehatan", "Kemanusiaan", "Relawan"]
+            },
+            padus: {
+                name: "Paduan Suara",
+                icon: "🎤",
+                pembimbing: "Budi Santoso, S.Sn",
+                jumlahAnggota: 50,
+                deskripsi: "Paduan suara sekolah mengembangkan kemampuan vokal siswa dan merepresentasikan sekolah di berbagai kompetisi seni dan acara formal.",
+                features: ["Vokal", "Seni", "Harmoni", "Pertunjukan"]
+            },
+            band: {
+                name: "Band Sekolah",
+                icon: "🎸",
+                pembimbing: "Hendro Kusuma, S.Sn",
+                jumlahAnggota: 35,
+                deskripsi: "Organisasi musik yang fokus pada pengembangan kemampuan bermain alat musik dan mengekspresikan bakat artistik siswa.",
+                features: ["Musik", "Alat Musik", "Kreativitas", "Pertunjukan"]
+            },
+            futsal: {
+                name: "Futsal",
+                icon: "⚽",
+                pembimbing: "Budi Hartono, S.Pd",
+                jumlahAnggota: 30,
+                deskripsi: "Tim futsal sekolah mengembangkan kemampuan olahraga dan kompetisi dalam olahraga futsal serta mewakili sekolah di berbagai turnamen.",
+                features: ["Olahraga", "Teamwork", "Kompetisi", "Kebugaran"]
+            },
+            taekwondo: {
+                name: "Taekwondo",
+                icon: "🥋",
+                pembimbing: "Master Suryanto",
+                jumlahAnggota: 45,
+                deskripsi: "Klub taekwondo melatih siswa dalam seni bela diri taekwondo, disiplin, dan karakter yang kuat untuk menghadapi tantangan kehidupan.",
+                features: ["Bela Diri", "Disiplin", "Karakter", "Kompetisi"]
+            }
+        };
+
+        // Ambil parameter dari URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const ekskulId = urlParams.get('id') || 'osis';
+
+        // Ambil data ekstrakurikuler
+        const data = ekstrakurikulerData[ekskulId] || ekstrakurikulerData['osis'];
+
+        // Update halaman dengan data
+        document.getElementById('detailContent').innerHTML = `
+            <div class="detail-header">
+                <div class="detail-icon">${data.icon}</div>
+                <div class="detail-title">
+                    <h1>${data.name}</h1>
+                </div>
+            </div>
+
+            <div class="detail-info">
+                <div class="info-box">
+                    <h3>👨‍🏫 Pembimbing</h3>
+                    <p>${data.pembimbing}</p>
+                </div>
+                <div class="info-box">
+                    <h3>👥 Jumlah Anggota</h3>
+                    <p>${data.jumlahAnggota} Siswa</p>
+                </div>
+            </div>
+
+            <div class="description-section">
+                <h2>📝 Deskripsi</h2>
+                <p>${data.deskripsi}</p>
+            </div>
+
+            <div class="features-section">
+                <h2>✨ Keunggulan & Fokus Kegiatan</h2>
+                <div class="features-list">
+                    ${data.features.map(feature => `
+                        <div class="feature-item">
+                            <strong>${feature}</strong>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+
+            <div class="button-group">
+                <a href="ekstrakurikuler.html" class="btn-back">← Kembali ke Daftar</a>
+                <a href="kontak-kami.html" class="btn-contact">✉️ Hubungi Kami</a>
+            </div>
+        `;
+    </script>
+</body>
+</html>

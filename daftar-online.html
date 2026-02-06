@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smk Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .dropdown-menu {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: none;
+        }
+
+        .dropdown-item {
+            color: #fff !important;
+        }
+
+        .dropdown-item:hover {
+            background: #ffc107;
+            color: #000 !important;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            max-width: 95%;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .requirement-list {
+            background: white;
+            border-left: 5px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .requirement-list h5 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .requirement-list ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+
+        .requirement-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 1rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-marker {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin-right: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .timeline-content h5 {
+            color: #1a1a2e;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* Form Styling */
+        .form-section {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section h4 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 10px 15px;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .barcode-section {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .barcode-section h4 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .barcode-display {
+            background: #f0f0f0;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .barcode-qr {
+            width: 250px;
+            height: 250px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-daftar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-daftar:hover {
+            transform: scale(1.02);
+            color: white;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-print {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-print:hover {
+            background: #218838;
+        }
+
+        .success-alert {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0 0 15px 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-section {
+                padding: 1rem;
+            }
+            
+            .barcode-qr {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="jurusan.html">🎓 Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeri.html">📷 Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="berita.html">📰 Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestasi.html">🏆 Prestasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ekstrakurikuler.html">🎭 Ekstrakurikuler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak-kami.html">📞 Kontak</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="daftar-online.html">📋 Daftar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="alumni.html">👥 Alumni</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <div class="header-section">
+            <h1>📋 Pendaftaran Online</h1>
+            <p>Jadilah Bagian dari SMK Pelita Bandung</p>
+        </div>
+
+        <div class="content-area">
+            <h2 class="section-title">📋 Portal Pendaftaran Online SMK Pelita Bandung</h2>
+
+            <div class="info-box">
+                <p>
+                    <strong>Selamat datang di portal pendaftaran online SMK Pelita Bandung!</strong> Pendaftaran dibuka setiap tahun 
+                    untuk menerima siswa baru. Kami menerima pendaftaran dari siswa lulusan SMP atau yang sederajat.
+                </p>
+            </div>
+
+            <!-- BARCODE SECTION -->
+            <div class="barcode-section">
+                <h4>📱 Scan QR Code untuk Informasi Pendaftaran</h4>
+                <p>Pindai QR Code di bawah dengan smartphone Anda untuk mendapatkan informasi lengkap pendaftaran</p>
+                <div class="barcode-display">
+                    <div class="barcode-qr">📲</div>
+                </div>
+                <p><small>URL: https://smkpelita.sch.id/daftar</small></p>
+                <button class="btn-print" onclick="window.print()">🖨️ Cetak QR Code</button>
+            </div>
+
+            <!-- FORMULIR PENDAFTARAN -->
+            <div class="form-section">
+                <h4>📝 FORMULIR PENDAFTARAN ONLINE</h4>
+                
+                <div id="successAlert" class="success-alert">
+                    ✅ Pendaftaran Anda telah berhasil disimpan! Nomor Registrasi: <strong id="regNumber"></strong>
+                </div>
+
+                <form id="daftarForm">
+                    <!-- BAGIAN 1: DATA PRIBADI -->
+                    <h5 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 1rem; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">👤 DATA PRIBADI</h5>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Nama Lengkap <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" id="namaLengkap" placeholder="Masukkan nama lengkap" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Jenis Kelamin <span style="color: red;">*</span></label>
+                                <select class="form-select" id="jenisKelamin" required>
+                                    <option value="">-- Pilih Jenis Kelamin --</option>
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Tanggal Lahir <span style="color: red;">*</span></label>
+                                <input type="date" class="form-control" id="tanggalLahir" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Tempat Lahir <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" id="tempatLahir" placeholder="Kota/Kabupaten" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">No. Identitas (NIK/NISN) <span style="color: red;">*</span></label>
+                        <input type="text" class="form-control" id="noIdentitas" placeholder="Masukkan NIK atau NISN" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Agama <span style="color: red;">*</span></label>
+                        <select class="form-select" id="agama" required>
+                            <option value="">-- Pilih Agama --</option>
+                            <option value="Islam">Islam</option>
+                            <option value="Kristen">Kristen</option>
+                            <option value="Katolik">Katolik</option>
+                            <option value="Hindu">Hindu</option>
+                            <option value="Budha">Budha</option>
+                            <option value="Konghucu">Konghucu</option>
+                        </select>
+                    </div>
+
+                    <!-- BAGIAN 2: DATA ORANG TUA/WALI -->
+                    <h5 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">👨‍👩‍👧 DATA ORANG TUA/WALI</h5>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Nama Ayah <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" id="namaAyah" placeholder="Nama ayah kandung" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Pekerjaan Ayah</label>
+                                <input type="text" class="form-control" id="pekerjaanAyah" placeholder="Pekerjaan ayah">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Nama Ibu <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" id="namaIbu" placeholder="Nama ibu kandung" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Pekerjaan Ibu</label>
+                                <input type="text" class="form-control" id="pekerjaanIbu" placeholder="Pekerjaan ibu">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">No. Telepon Orang Tua <span style="color: red;">*</span></label>
+                                <input type="tel" class="form-control" id="telOrangTua" placeholder="08xx-xxxx-xxxx" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Email Orang Tua</label>
+                                <input type="email" class="form-control" id="emailOrangTua" placeholder="email@example.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 3: ALAMAT -->
+                    <h5 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">📍 ALAMAT TINGGAL</h5>
+
+                    <div class="form-group">
+                        <label class="form-label">Alamat Lengkap <span style="color: red;">*</span></label>
+                        <textarea class="form-control" id="alamat" rows="3" placeholder="Jalan, No., RT/RW" required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label">Kelurahan/Desa <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" id="kelurahan" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label">Kecamatan <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" id="kecamatan" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label">Kabupaten/Kota <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" id="kabupaten" value="Bandung" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Provinsi <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" id="provinsi" value="Jawa Barat" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Kode Pos</label>
+                                <input type="text" class="form-control" id="kodePos" placeholder="40xxx">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 4: INFORMASI SEKOLAH ASAL -->
+                    <h5 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">🏫 INFORMASI SEKOLAH ASAL</h5>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Nama Sekolah Asal <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" id="namaSekolah" placeholder="Nama SMP/MTs" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Tahun Lulus <span style="color: red;">*</span></label>
+                                <input type="number" class="form-control" id="tahunLulus" placeholder="2024" min="2020" max="2026" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label">Nilai Rata-rata <span style="color: red;">*</span></label>
+                                <input type="number" class="form-control" id="nilaiRata" placeholder="7.5" min="0" max="10" step="0.1" required>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label class="form-label">Pilihan Jurusan (Prioritas 1) <span style="color: red;">*</span></label>
+                                <select class="form-select" id="jurusanPilihan" required>
+                                    <option value="">-- Pilih Jurusan --</option>
+                                    <option value="Rekayasa Perangkat Lunak">💻 Rekayasa Perangkat Lunak</option>
+                                    <option value="Perkantoran">📊 Perkantoran</option>
+                                    <option value="Otomotif">🚗 Otomotif</option>
+                                    <option value="Pemasaran">📱 Pemasaran</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 5: PERSETUJUAN -->
+                    <h5 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem;">✅ PERSETUJUAN</h5>
+
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="setujuSyarat" required>
+                            <label class="form-check-label" for="setujuSyarat">
+                                Saya menyetujui semua syarat dan ketentuan pendaftaran SMK Pelita Bandung
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="setujuPrivasi" required>
+                            <label class="form-check-label" for="setujuPrivasi">
+                                Saya memberikan persetujuan data pribadi saya digunakan sesuai kebijakan privasi sekolah
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-daftar">🚀 DAFTAR SEKARANG</button>
+                </form>
+            </div>
+
+            <!-- INFORMASI TAMBAHAN -->
+            <h3 style="color: #667eea; font-weight: bold; margin: 2rem 0 1rem 0;">📋 Syarat-Syarat Pendaftaran</h3>
+
+            <div class="requirement-list">
+                <h5>📌 Syarat Umum</h5>
+                <ul>
+                    <li>Lulusan SMP/MTs/Paket B atau sederajat</li>
+                    <li>Nilai rata-rata SMP minimal 7.0</li>
+                    <li>Fotokopi Ijazah SMP asli (2 lembar)</li>
+                    <li>Fotokopi SKHUN/Rapor SMP asli (1 lembar)</li>
+                    <li>Fotokopi Kartu Keluarga (1 lembar)</li>
+                    <li>Pas foto 4x6 ukuran resmi (4 lembar)</li>
+                    <li>Surat keterangan dari SMP asal</li>
+                    <li>Tidak buta warna (untuk program tertentu)</li>
+                </ul>
+            </div>
+
+            <div class="requirement-list">
+                <h5>💰 Biaya Pendaftaran</h5>
+                <ul>
+                    <li>Biaya Pendaftaran: Rp 100.000,-</li>
+                    <li>Biaya Tes Kesehatan: Rp 75.000,-</li>
+                    <li>Biaya Psikologi: Rp 50.000,-</li>
+                    <li>Total Biaya Pendaftaran: <strong>Rp 225.000,-</strong></li>
+                    <li>Pembayaran melalui transfer bank atau langsung ke sekolah</li>
+                </ul>
+            </div>
+
+            <div class="requirement-list">
+                <h5>✅ Persyaratan Kesehatan</h5>
+                <ul>
+                    <li>Sehat jasmani dan rohani</li>
+                    <li>Tidak memiliki penyakit menular</li>
+                    <li>Tidak buta warna (untuk program tertentu)</li>
+                    <li>Lulus pemeriksaan kesehatan</li>
+                    <li>Lulus tes psikologi</li>
+                    <li>Lulus tes akademik dasar</li>
+                </ul>
+            </div>
+
+            <h3 style="color: #667eea; font-weight: bold; margin: 2rem 0 1rem 0;">📅 Tahapan Pendaftaran</h3>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h5>📝 Pengisian Formulir Online</h5>
+                        <p>Isi formulir pendaftaran online di halaman ini</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h5>💳 Pembayaran Biaya Pendaftaran</h5>
+                        <p>Lakukan pembayaran biaya pendaftaran ke rekening sekolah (akan dikirim via email)</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h5>📋 Verifikasi Dokumen</h5>
+                        <p>Datang ke sekolah untuk verifikasi dokumen asli dan pengambilan kartu peserta</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h5>🏥 Tes Kesehatan & Psikologi</h5>
+                        <p>Mengikuti tes kesehatan dan psikologi di sekolah</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">5</div>
+                    <div class="timeline-content">
+                        <h5>📚 Tes Akademik</h5>
+                        <p>Mengikuti tes akademik dasar (Matematika, Bahasa Indonesia, IPA)</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">6</div>
+                    <div class="timeline-content">
+                        <h5>✅ Pengumuman Hasil</h5>
+                        <p>Pengumuman hasil seleksi melalui website dan SMS</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">7</div>
+                    <div class="timeline-content">
+                        <h5>🎓 Daftar Ulang</h5>
+                        <p>Daftar ulang dan pengambilan perlengkapan sekolah</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #667eea; font-weight: bold; margin: 2rem 0 1rem 0;">📞 Informasi Kontak</h3>
+
+            <div class="info-box">
+                <p><strong>Nomor Telepon Pendaftaran:</strong> (022) 123-4567 / (022) 765-4321</p>
+                <p><strong>Email Pendaftaran:</strong> pendaftaran@smkpelita.com</p>
+                <p><strong>WhatsApp:</strong> +62-821-xxxx-xxxx (Chat dengan Admin Pendaftaran)</p>
+                <p><strong>Jam Layanan Pendaftaran:</strong> Senin-Jumat 08:00-16:00 | Sabtu 08:00-12:00</p>
+                <p><strong>Lokasi Pendaftaran:</strong> Gedung Administrasi, Lantai 1, Ruang Pendaftaran</p>
+                <p style="margin-top: 1rem;"><strong>🔗 Portal Online:</strong> https://smkpelita.sch.id/daftar</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 SMK Pelita Bandung | Desain: RPL SMK Pelita Bandung</p>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Handle Form Submission
+        document.getElementById('daftarForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Generate Nomor Registrasi
+            const registNumber = 'SMK-' + new Date().getFullYear() + '-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+
+            // Collect Form Data
+            const formData = {
+                registrationNumber: registNumber,
+                namaLengkap: document.getElementById('namaLengkap').value,
+                jenisKelamin: document.getElementById('jenisKelamin').value,
+                tanggalLahir: document.getElementById('tanggalLahir').value,
+                tempatLahir: document.getElementById('tempatLahir').value,
+                noIdentitas: document.getElementById('noIdentitas').value,
+                agama: document.getElementById('agama').value,
+                namaAyah: document.getElementById('namaAyah').value,
+                pekerjaanAyah: document.getElementById('pekerjaanAyah').value,
+                namaIbu: document.getElementById('namaIbu').value,
+                pekerjaanIbu: document.getElementById('pekerjaanIbu').value,
+                telOrangTua: document.getElementById('telOrangTua').value,
+                emailOrangTua: document.getElementById('emailOrangTua').value,
+                alamat: document.getElementById('alamat').value,
+                kelurahan: document.getElementById('kelurahan').value,
+                kecamatan: document.getElementById('kecamatan').value,
+                kabupaten: document.getElementById('kabupaten').value,
+                provinsi: document.getElementById('provinsi').value,
+                kodePos: document.getElementById('kodePos').value,
+                namaSekolah: document.getElementById('namaSekolah').value,
+                tahunLulus: document.getElementById('tahunLulus').value,
+                nilaiRata: document.getElementById('nilaiRata').value,
+                jurusanPilihan: document.getElementById('jurusanPilihan').value,
+                timestamps: new Date().toLocaleString('id-ID')
+            };
+
+            // Save to localStorage
+            let daftarData = JSON.parse(localStorage.getItem('daftarPendaftaran')) || [];
+            daftarData.push(formData);
+            localStorage.setItem('daftarPendaftaran', JSON.stringify(daftarData));
+
+            // Show Success Message
+            const successAlert = document.getElementById('successAlert');
+            document.getElementById('regNumber').textContent = registNumber;
+            successAlert.style.display = 'block';
+
+            // Scroll to success message
+            successAlert.scrollIntoView({ behavior: 'smooth' });
+
+            // Reset form
+            document.getElementById('daftarForm').reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successAlert.style.display = 'none';
+            }, 10000);
+
+            // Send email notification (simulated)
+            console.log('📧 Email akan dikirim ke:', formData.emailOrangTua);
+            console.log('📱 SMS akan dikirim ke:', formData.telOrangTua);
+            console.log('✅ Data pendaftaran tersimpan dengan nomor:', registNumber);
+        });
+
+        // Load previously saved data (if any)
+        window.addEventListener('load', function() {
+            const savedData = JSON.parse(localStorage.getItem('daftarPendaftaran')) || [];
+            console.log('Total pendaftaran tersimpan:', savedData.length);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Lab Komputer - SMK Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            max-width: 85%;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin: 2rem 0 1.5rem 0;
+        }
+
+        .detail-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-left: 5px solid #667eea;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        .detail-section h3 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .detail-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-section li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .detail-section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .detail-section li:last-child {
+            border-bottom: none;
+        }
+
+        .info-box {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-box h4 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-item-icon {
+            font-size: 1.8rem;
+            color: #667eea;
+        }
+
+        .info-item-content h5 {
+            color: #1a1a2e;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-item-content p {
+            color: #666;
+            margin: 0;
+        }
+
+        .gallery-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-photo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gallery-photo:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-kembali {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .btn-kembali:hover {
+            transform: scale(1.05);
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0 0 15px 15px;
+        }
+
+        @media (max-width: 768px) {
+            .info-row {
+                grid-template-columns: 1fr;
+            }
+
+            .main-container {
+                max-width: 95%;
+            }
+
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="jurusan.html">🎓 Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="galeri.html">📷 Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="berita.html">📰 Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestasi.html">🏆 Prestasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ekstrakurikuler.html">🎭 Ekstrakurikuler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak-kami.html">📞 Kontak</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="daftar-online.html">📋 Daftar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="alumni.html">👥 Alumni</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <div class="header-section">
+            <h1>🖥️ Lab Komputer</h1>
+            <p>Fasilitas Pembelajaran Teknologi Informasi Terkini</p>
+        </div>
+
+        <div class="content-area">
+            <a href="galeri.html" class="btn-kembali">← Kembali ke Galeri</a>
+
+            <!-- Deskripsi Umum -->
+            <div class="info-box">
+                <h4>📌 Tentang Lab Komputer</h4>
+                <p>Lab Komputer SMK Pelita adalah fasilitas pembelajaran terkini yang dirancang khusus untuk mendukung kompetensi keahlian siswa di bidang teknologi informasi. Dengan peralatan modern dan lingkungan belajar yang kondusif, lab ini menjadi pusat pengembangan keterampilan teknis siswa dalam pemrograman, jaringan, dan teknologi digital.</p>
+            </div>
+
+            <!-- Spesifikasi & Kapasitas -->
+            <h2 class="section-title">💻 Spesifikasi & Kapasitas</h2>
+            <div class="detail-section">
+                <h3>⚙️ Peralatan Utama</h3>
+                <ul>
+                    <li>40 unit komputer dengan prosesor Intel i7 / AMD Ryzen 7</li>
+                    <li>RAM 16 GB per unit untuk multitasking</li>
+                    <li>SSD 512 GB untuk kecepatan optimal</li>
+                    <li>Monitor 24 inch Full HD IPS</li>
+                    <li>1 unit komputer Server untuk praktik networking</li>
+                    <li>2 unit printer laser dan color printer</li>
+                    <li>Scanner profesional untuk dokumentasi</li>
+                </ul>
+            </div>
+
+            <!-- Infrastruktur Jaringan -->
+            <h2 class="section-title">🌐 Infrastruktur Jaringan</h2>
+            <div class="detail-section">
+                <h3>📡 Konektivitas</h3>
+                <ul>
+                    <li>Sistem jaringan LAN dengan kecepatan 1 Gbps</li>
+                    <li>WiFi 5GHz dengan coverage 100% area lab</li>
+                    <li>Internet berkecepatan 100 Mbps dedicated</li>
+                    <li>Proxy server untuk keamanan dan filtering konten</li>
+                    <li>UPS (Uninterruptible Power Supply) untuk backup daya</li>
+                    <li>Server room dengan sistem pendingin profesional</li>
+                </ul>
+            </div>
+
+            <!-- Software & Tools -->
+            <h2 class="section-title">🛠️ Software & Tools Pembelajaran</h2>
+            <div class="detail-section">
+                <h3>💾 Bahasa Pemrograman</h3>
+                <ul>
+                    <li>IDE Visual Studio Code - untuk web development</li>
+                    <li>NetBeans & IntelliJ IDEA - untuk Java programming</li>
+                    <li>PyCharm - untuk Python development</li>
+                    <li>Visual Studio Community - untuk C# dan .NET</li>
+                    <li>Code::Blocks - untuk C/C++ programming</li>
+                </ul>
+            </div>
+
+            <div class="detail-section">
+                <h3>🗄️ Database Management</h3>
+                <ul>
+                    <li>MySQL Server dengan phpMyAdmin GUI</li>
+                    <li>Oracle Database Enterprise Edition</li>
+                    <li>Microsoft SQL Server 2019</li>
+                    <li>MongoDB untuk NoSQL practice</li>
+                    <li>PostgreSQL untuk advanced database</li>
+                </ul>
+            </div>
+
+            <div class="detail-section">
+                <h3>☁️ Cloud & Platform</h3>
+                <ul>
+                    <li>Microsoft Azure account untuk cloud practice</li>
+                    <li>Amazon AWS free tier untuk learning</li>
+                    <li>Google Cloud Platform access</li>
+                    <li>Docker untuk containerization learning</li>
+                    <li>Git & GitHub untuk version control</li>
+                </ul>
+            </div>
+
+            <!-- Mata Pelajaran & Kompetensi -->
+            <h2 class="section-title">📚 Mata Pelajaran & Kompetensi</h2>
+            <div class="info-row">
+                <div class="info-item">
+                    <div class="info-item-icon">💻</div>
+                    <div class="info-item-content">
+                        <h5>Pemrograman Web</h5>
+                        <p>HTML5, CSS3, JavaScript, PHP, Laravel, React.js</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">🖥️</div>
+                    <div class="info-item-content">
+                        <h5>Pemrograman Desktop</h5>
+                        <p>Java, C#, C++, Visual Basic .NET</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">📱</div>
+                    <div class="info-item-content">
+                        <h5>Mobile Development</h5>
+                        <p>Android Studio, React Native, Flutter</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">🔐</div>
+                    <div class="info-item-content">
+                        <h5>Keamanan Jaringan</h5>
+                        <p>Cisco Networking, Linux Security, Firewall</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jadwal & Penggunaan -->
+            <h2 class="section-title">📅 Jadwal & Penggunaan</h2>
+            <div class="info-box">
+                <h4>⏰ Jam Operasional</h4>
+                <p><strong>Hari Kerja (Senin-Jumat):</strong> 06:30 - 15:30 WIB</p>
+                <p><strong>Hari Sabtu:</strong> 06:30 - 12:00 WIB</p>
+                <p><strong>Minimal Peserta per Sesi:</strong> 5 orang</p>
+                <p><strong>Maksimal Peserta per Sesi:</strong> 40 orang</p>
+            </div>
+
+            <!-- Fasilitas Pendukung -->
+            <h2 class="section-title">🏆 Fasilitas Pendukung</h2>
+            <div class="detail-section">
+                <h3>🎓 Sarana Pembelajaran Tambahan</h3>
+                <ul>
+                    <li>Proyektor HD dengan smart board untuk presentasi</li>
+                    <li>Sound system berkualitas untuk video learning</li>
+                    <li>Ruang istirahat dengan AC dan meja belajar</li>
+                    <li>Lemari penyimpanan untuk project dan portofolio</li>
+                    <li>Area diskusi untuk group projects</li>
+                    <li>Charging station untuk laptop dan gadget</li>
+                    <li>Printer & scanner untuk dokumentasi</li>
+                </ul>
+            </div>
+
+            <!-- Prestasi & Pencapaian -->
+            <h2 class="section-title">🏅 Prestasi & Pencapaian</h2>
+            <div class="info-box">
+                <h4>🥇 Capaian Lab Komputer</h4>
+                <div class="info-item" style="margin-bottom: 1.5rem;">
+                    <div class="info-item-icon">🎖️</div>
+                    <div class="info-item-content">
+                        <h5>Kompetisi & Lomba</h5>
+                        <p>Siswa telah meraih ratusan medali dalam LKS (Lomba Kompetensi Siswa) tingkat nasional, Olimpiade Informatika, dan kompetisi programming nasional.</p>
+                    </div>
+                </div>
+                <div class="info-item" style="margin-bottom: 1.5rem;">
+                    <div class="info-item-icon">💼</div>
+                    <div class="info-item-content">
+                        <h5>Penempatan Kerja</h5>
+                        <p>95% lulusan RPL terserap di industri teknologi terkemuka seperti PT Telkom, PT Bank Mandiri, dan perusahaan IT startup ternama.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">🌟</div>
+                    <div class="info-item-content">
+                        <h5>Sertifikasi Internasional</h5>
+                        <p>Siswa berkesempatan mengikuti program sertifikasi Microsoft, Oracle, dan Cisco networking langsung dari pusat sertifikasi resmi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galeri Foto -->
+            <h2 class="section-title">📸 Galeri Foto Lab</h2>
+            <div class="gallery-showcase">
+                <div class="gallery-photo" title="Area Workstation">📊</div>
+                <div class="gallery-photo" title="Server Room">🖥️</div>
+                <div class="gallery-photo" title="Area Presentasi">🎯</div>
+                <div class="gallery-photo" title="Ruang Diskusi">💬</div>
+                <div class="gallery-photo" title="Area Praktik">⌨️</div>
+                <div class="gallery-photo" title="Peralatan Jaringan">🌐</div>
+            </div>
+
+            <!-- Kontak & Info Lebih Lanjut -->
+            <h2 class="section-title">📞 Kontak & Informasi</h2>
+            <div class="info-box">
+                <h4>Hubungi Kami</h4>
+                <div class="info-item" style="margin-bottom: 1.5rem;">
+                    <div class="info-item-icon">👨‍🏫</div>
+                    <div class="info-item-content">
+                        <h5>Kepala Lab</h5>
+                        <p>Ir. Ahmad Subandi, S.T, M.T</p>
+                        <p>📧 labkom@smkpelita.sch.id</p>
+                        <p>📞 (022) 1234567</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">📍</div>
+                    <div class="info-item-content">
+                        <h5>Lokasi</h5>
+                        <p>Ruang 202-204 Gedung Utama</p>
+                        <p>SMK Pelita Bandung</p>
+                        <p>Jl. Merdeka No. 123, Bandung, Jawa Barat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 SMK Pelita Bandung | Desain: RPL SMK Pelita Bandung</p>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

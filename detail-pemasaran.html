@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Jurusan Pemasaran - SMK Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            max-width: 90%;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-section p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .content-area {
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-left: 5px solid #667eea;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h5 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .list-group-custom {
+            list-style: none;
+            padding: 0;
+        }
+
+        .list-group-custom li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .list-group-custom li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .list-group-custom li:last-child {
+            border-bottom: none;
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 5px 5px 5px 0;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            border-color: #764ba2;
+        }
+
+        .feature-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h5 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .btn-primary-custom:hover {
+            transform: scale(1.05);
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item h5 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .breadcrumb-custom {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb-custom a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .breadcrumb-custom a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="jurusan.html">🎓 Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeri.html">📷 Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="berita.html">📰 Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="daftar-online.html">📋 Daftar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <div class="header-section">
+            <h1>📱 Jurusan Pemasaran</h1>
+            <p>Menjadi Profesional Marketing Modern di Era Digital</p>
+        </div>
+
+        <div class="content-area">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb-custom">
+                <a href="index.html">Beranda</a> / <a href="jurusan.html">Jurusan</a> / <strong>Pemasaran</strong>
+            </div>
+
+            <!-- Informasi Umum -->
+            <h2 class="section-title">📌 Informasi Umum</h2>
+            <div class="info-card">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>👨‍💼 Kepala Program</strong>
+                        Dedi Gunawan, S.Pd
+                    </div>
+                    <div class="info-item">
+                        <strong>⏱️ Durasi Studi</strong>
+                        3 Tahun
+                    </div>
+                    <div class="info-item">
+                        <strong>👥 Kapasitas</strong>
+                        105 Siswa/Tahun
+                    </div>
+                    <div class="info-item">
+                        <strong>📅 Penerimaan</strong>
+                        Januari - Juni
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visi & Misi -->
+            <h2 class="section-title">🎯 Visi & Misi Program</h2>
+            <div class="info-card">
+                <h5>🌟 Visi</h5>
+                <p>Menghasilkan tenaga profesional marketing yang kompeten, inovatif, dan adaptif terhadap perkembangan digital serta mampu berkontribusi dalam mengembangkan bisnis di era industri 4.0.</p>
+                
+                <h5 style="margin-top: 1.5rem;">🎯 Misi</h5>
+                <ul class="list-group-custom">
+                    <li>Menyelenggarakan pendidikan marketing yang relevan dengan kebutuhan industri</li>
+                    <li>Mengembangkan kompetensi digital marketing dan penjualan profesional</li>
+                    <li>Membangun karakter entrepreneur dan leadership yang kuat</li>
+                    <li>Menciptakan link and match dengan industri melalui magang dan PKL</li>
+                    <li>Menghasilkan lulusan yang siap memasuki dunia kerja</li>
+                </ul>
+            </div>
+
+            <!-- Kompetensi Keahlian -->
+            <h2 class="section-title">📚 Kompetensi Keahlian</h2>
+            <div style="margin-bottom: 2rem;">
+                <h5 style="color: #667eea; font-weight: bold; margin-bottom: 1rem;">Kompetensi Inti yang Dipelajari:</h5>
+                <div>
+                    <span class="badge-custom">Digital Marketing & Social Media</span>
+                    <span class="badge-custom">Content Strategy & Copywriting</span>
+                    <span class="badge-custom">Sales Strategy & Negotiation</span>
+                    <span class="badge-custom">Customer Service Excellence</span>
+                    <span class="badge-custom">Branding & Brand Management</span>
+                    <span class="badge-custom">E-Commerce & Online Business</span>
+                    <span class="badge-custom">Market Research & Analytics</span>
+                    <span class="badge-custom">SEO & SEM</span>
+                    <span class="badge-custom">Email Marketing</span>
+                    <span class="badge-custom">Marketing Automation</span>
+                </div>
+            </div>
+
+            <div class="card-container">
+                <div class="feature-card">
+                    <div class="icon">📱</div>
+                    <h5>Digital Marketing</h5>
+                    <p>Menguasai strategi pemasaran digital, social media marketing, dan online advertising untuk menjangkau audiens yang lebih luas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💼</div>
+                    <h5>Sales Strategy</h5>
+                    <p>Mempelajari teknik penjualan, negosiasi, dan customer relationship management untuk mencapai target penjualan yang optimal.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h5>Market Analytics</h5>
+                    <p>Menganalisis data pasar, perilaku konsumen, dan tren industri untuk membuat keputusan marketing yang strategis.</p>
+                </div>
+            </div>
+
+            <!-- Mata Pelajaran -->
+            <h2 class="section-title">📖 Mata Pelajaran Utama</h2>
+            <div class="info-card">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Kelas X (Dasar)</h5>
+                        <ul class="list-group-custom">
+                            <li>Dasar-dasar Pemasaran</li>
+                            <li>Pengantar Bisnis</li>
+                            <li>Komunikasi Bisnis</li>
+                            <li>Ekonomi Mikro & Makro</li>
+                            <li>Pengenalan Digital Marketing</li>
+                            <li>Customer Service Basics</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Kelas XI (Pengembangan)</h5>
+                        <ul class="list-group-custom">
+                            <li>Social Media Marketing</li>
+                            <li>Sales Techniques</li>
+                            <li>Brand Management</li>
+                            <li>Market Research</li>
+                            <li>Email Marketing & CRM</li>
+                            <li>Event Management</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <h5>Kelas XII (Spesialisasi)</h5>
+                    <ul class="list-group-custom">
+                        <li>Digital Advertising (Google Ads, Facebook Ads)</li>
+                        <li>Content Marketing & SEO</li>
+                        <li>E-Commerce Strategy</li>
+                        <li>Marketing Analytics & ROI</li>
+                        <li>Entrepreneurship</li>
+                        <li>Praktik Kerja Lapangan (PKL)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Peluang Karir -->
+            <h2 class="section-title">💼 Peluang Karir</h2>
+            <div class="card-container">
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h5>Marketing Manager</h5>
+                    <p>Mengelola strategi marketing dan tim di perusahaan besar atau menengah.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🌐</div>
+                    <h5>Digital Marketer</h5>
+                    <p>Menjalankan kampanye pemasaran digital untuk berbagai brand dan produk.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💰</div>
+                    <h5>Sales Executive</h5>
+                    <p>Mencapai target penjualan dan mengembangkan relasi bisnis dengan klien.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎨</div>
+                    <h5>Brand Specialist</h5>
+                    <p>Membangun dan mengembangkan identitas brand perusahaan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🛒</div>
+                    <h5>E-Commerce Manager</h5>
+                    <p>Mengelola toko online dan strategi penjualan di platform e-commerce.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📱</div>
+                    <h5>Social Media Manager</h5>
+                    <p>Mengelola konten dan interaksi di berbagai platform media sosial.</p>
+                </div>
+            </div>
+
+            <!-- Partner Industri -->
+            <h2 class="section-title">🏢 Mitra Industri</h2>
+            <div class="info-card">
+                <h5>Bekerja Sama Dengan:</h5>
+                <ul class="list-group-custom">
+                    <li>PT Indomarco Prismatama (Indomaret)</li>
+                    <li>Tokopedia & Shopee</li>
+                    <li>PT Bank Mandiri Tbk</li>
+                    <li>Agensi Digital Marketing terkemuka</li>
+                    <li>FMCG Companies (Unilever, Nestle, P&G)</li>
+                    <li>E-Commerce Platform lokal & internasional</li>
+                    <li>Startup teknologi dan digital</li>
+                </ul>
+            </div>
+
+            <!-- Fasilitas -->
+            <h2 class="section-title">🏫 Fasilitas Pembelajaran</h2>
+            <div class="card-container">
+                <div class="feature-card">
+                    <div class="icon">💻</div>
+                    <h5>Lab Digital Marketing</h5>
+                    <p>Dilengkapi dengan tools marketing automation dan analytics modern.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📚</div>
+                    <h5>Perpustakaan Digital</h5>
+                    <p>Akses jurnal, artikel, dan case study marketing terkini.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎓</div>
+                    <h5>Workshop & Seminar</h5>
+                    <p>Menghadirkan praktisi industri untuk berbagi pengalaman dan insight.</p>
+                </div>
+            </div>
+
+            <!-- Timeline Pendidikan -->
+            <h2 class="section-title">📅 Timeline Pendidikan</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h5>Tahun Pertama (Kelas X)</h5>
+                    <p>Pembelajaran dasar tentang pemasaran, bisnis, dan pengenalan digital marketing. Fokus pada pengembangan soft skills dan pemahaman konsep dasar.</p>
+                </div>
+                <div class="timeline-item">
+                    <h5>Tahun Kedua (Kelas XI)</h5>
+                    <p>Pendalaman kompetensi di berbagai bidang marketing. Mulai praktik di industry dengan program magang. Pengembangan skill spesifik sesuai minat.</p>
+                </div>
+                <div class="timeline-item">
+                    <h5>Tahun Ketiga (Kelas XII)</h5>
+                    <p>Spesialisasi dan praktik kerja lapangan (PKL) 4 bulan di perusahaan/industri. Persiapan untuk memasuki dunia kerja atau melanjutkan pendidikan tinggi.</p>
+                </div>
+            </div>
+
+            <!-- Persyaratan & Pendaftaran -->
+            <h2 class="section-title">📋 Persyaratan Pendaftaran</h2>
+            <div class="info-card">
+                <ul class="list-group-custom">
+                    <li>Lulusan SMP atau sederajat</li>
+                    <li>Nilai rata-rata SMP minimal 7.0</li>
+                    <li>Lulus tes kesehatan dan psikologi</li>
+                    <li>Sehat jasmani dan rohani</li>
+                    <li>Bersedia mengikuti peraturan sekolah</li>
+                    <li>Memiliki motivasi yang kuat di bidang marketing</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; margin-bottom: 2rem;">
+                <p style="font-size: 1.1rem; color: #1a1a2e; margin-bottom: 1rem;">
+                    <strong>Tertarik untuk bergabung dengan Jurusan Pemasaran?</strong>
+                </p>
+                <a href="daftar-online.html" class="btn-primary-custom" style="font-size: 1.1rem; padding: 15px 40px;">
+                    ➜ Daftar Sekarang
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 SMK Pelita Bandung | Desain: RPL SMK Pelita Bandung</p>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

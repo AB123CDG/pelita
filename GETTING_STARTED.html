@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Instalasi - SMK Pelita Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .section h3 {
+            color: #1a1a2e;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .steps li {
+            counter-increment: step-counter;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .steps li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin: 5px 5px 5px 0;
+        }
+
+        .status.done {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 0.5rem;
+            margin: 0.3rem 0;
+        }
+
+        .checklist li:before {
+            content: "✅ ";
+            font-weight: bold;
+            margin-right: 10px;
+            color: #28a745;
+        }
+
+        .file-tree {
+            background: #f5f5f5;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #0066cc;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .footer {
+            background: #f9f9f9;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏫 SMK Pelita Bandung</h1>
+            <p>Panduan Instalasi & Setup Website</p>
+        </div>
+
+        <div class="content">
+            <!-- Section 1: Overview -->
+            <div class="section">
+                <h2>📋 Ringkasan Proyek</h2>
+                <p>
+                    Website SMK Pelita Bandung adalah website sekolah yang lengkap dengan fitur:
+                </p>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li><strong>Website Publik</strong> - 10 halaman untuk siswa, orang tua, dan publik</li>
+                    <li><strong>Admin Panel</strong> - 9 halaman untuk mengelola konten sekolah</li>
+                    <li><strong>Database</strong> - 8 tabel untuk menyimpan data sekolah</li>
+                    <li><strong>Responsive Design</strong> - Kompatibel dengan desktop, tablet, dan mobile</li>
+                    <li><strong>Professional Styling</strong> - Desain modern dengan gradient purple-blue</li>
+                </ul>
+            </div>
+
+            <!-- Section 2: File Status -->
+            <div class="section">
+                <h2>📦 Status File yang Tersedia</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kategori</th>
+                            <th>Nama File</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Database</td>
+                            <td>database.sql</td>
+                            <td><span class="status done">✅ SIAP</span></td>
+                        </tr>
+                        <tr>
+                            <td>Halaman Publik</td>
+                            <td>index.html</td>
+                            <td><span class="status done">✅ SIAP</span></td>
+                        </tr>
+                        <tr>
+                            <td>Halaman Publik</td>
+                            <td>profil-sekolah.html, jurusan.html, prestasi.html, ekstrakurikuler.html, berita.html, kontak-kami.html, daftar-online.html, alumni.html, galeri.html</td>
+                            <td><span class="status done">✅ SIAP (9 file)</span></td>
+                        </tr>
+                        <tr>
+                            <td>Admin Panel</td>
+                            <td>admin/index.html, berita.html, pengunjung.html, feedback.html, prestasi.html, users.html, ekstrakurikuler.html, kontak.html, logout.html</td>
+                            <td><span class="status done">✅ SIAP (9 file)</span></td>
+                        </tr>
+                        <tr>
+                            <td>Framework</td>
+                            <td>Bootstrap 5 (CSS & JS)</td>
+                            <td><span class="status done">✅ SUDAH ADA</span></td>
+                        </tr>
+                        <tr>
+                            <td>Dokumentasi</td>
+                            <td>README.md, QA_TESTING_REPORT.md</td>
+                            <td><span class="status done">✅ TERSEDIA</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Section 3: Installation -->
+            <div class="section">
+                <h2>🚀 Tahap 1: Instalasi Website (Tanpa Database)</h2>
+                
+                <h3>A. Copy Files ke XAMPP</h3>
+                <ol class="steps">
+                    <li>Download dan install XAMPP dari <code>https://www.apachefriends.org</code></li>
+                    <li>Buka folder instalasi XAMPP (biasanya <code>C:\xampp\htdocs\</code>)</li>
+                    <li>Copy seluruh folder <code>pelita</code> ke dalam <code>htdocs</code></li>
+                    <li>Verifikasi struktur folder:<br>
+                        <code>C:\xampp\htdocs\pelita\</code></li>
+                </ol>
+
+                <div class="success-box">
+                    ✅ Jika berhasil, struktur folder seharusnya:<br>
+                    C:\xampp\htdocs\pelita\<br>
+                    ├── index.html<br>
+                    ├── admin/<br>
+                    ├── css/<br>
+                    ├── js/<br>
+                    ├── images/<br>
+                    └── database.sql
+                </div>
+
+                <h3>B. Jalankan XAMPP</h3>
+                <ol class="steps">
+                    <li>Buka XAMPP Control Panel</li>
+                    <li>Klik tombol <code>Start</code> untuk Apache</li>
+                    <li>Klik tombol <code>Start</code> untuk MySQL</li>
+                    <li>Tunggu status berubah menjadi <code>Running</code> (hijau)</li>
+                </ol>
+
+                <div class="info-box">
+                    ℹ️ <strong>Port Default:</strong><br>
+                    - Apache: Port 80<br>
+                    - MySQL: Port 3306<br>
+                    - Jika sudah terpakai, gunakan port lain di config XAMPP
+                </div>
+
+                <h3>C. Test Website</h3>
+                <ol class="steps">
+                    <li>Buka browser (Chrome, Firefox, Safari, Edge)</li>
+                    <li>Ketik URL: <code>http://localhost/pelita/</code></li>
+                    <li>Seharusnya muncul halaman utama (Beranda) SMK Pelita</li>
+                    <li>Test navigasi: klik menu Profil, Berita, Kontak, dll</li>
+                </ol>
+
+                <div class="success-box">
+                    ✅ <strong>Sukses jika:</strong><br>
+                    - Halaman muncul dengan desain gradient purple-blue<br>
+                    - Logo sekolah terlihat di navbar<br>
+                    - Menu navigasi responsif<br>
+                    - Kalender menampilkan tanggal hari ini<br>
+                    - Visitor counter menampilkan angka
+                </div>
+            </div>
+
+            <!-- Section 4: Database Setup -->
+            <div class="section">
+                <h2>💾 Tahap 2: Setup Database</h2>
+
+                <h3>A. Akses phpMyAdmin</h3>
+                <ol class="steps">
+                    <li>Pastikan XAMPP & MySQL sudah running</li>
+                    <li>Buka browser, ketik: <code>http://localhost/phpmyadmin</code></li>
+                    <li>Anda akan masuk tanpa password (default XAMPP)</li>
+                    <li>Seharusnya sudah ter-login sebagai user <code>root</code></li>
+                </ol>
+
+                <h3>B. Import Database SQL</h3>
+                <ol class="steps">
+                    <li>Di phpMyAdmin, klik tab <strong>Import</strong></li>
+                    <li>Klik <strong>Choose File</strong> dan pilih <code>database.sql</code></li>
+                    <li>File berada di: <code>C:\xampp\htdocs\pelita\database.sql</code></li>
+                    <li>Klik tombol <strong>Go / Import</strong></li>
+                    <li>Tunggu proses import selesai</li>
+                </ol>
+
+                <div class="success-box">
+                    ✅ <strong>Sukses jika:</strong><br>
+                    - Database <code>smk_pelita</code> muncul di sidebar kiri<br>
+                    - Database berisi 8 tabel: pengunjung, berita, prestasi, ekstrakurikuler, feedback_alumni, kontak_pengunjung, admin, jurusan<br>
+                    - Tabel sudah berisi sample data
+                </div>
+
+                <h3>C. Default Admin Login</h3>
+                <div class="code-block">
+                    Username: admin<br>
+                    Password: admin123<br>
+                    Email: admin@smkpelita.sch.id
+                </div>
+
+                <div class="warning-box">
+                    ⚠️ <strong>Penting:</strong> Ganti password default setelah login pertama kali!
+                </div>
+            </div>
+
+            <!-- Section 5: Access Points -->
+            <div class="section">
+                <h2>🌐 Tahap 3: Akses Website & Admin</h2>
+
+                <h3>Halaman Publik</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Halaman</th>
+                            <th>URL</th>
+                            <th>Deskripsi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Beranda</td>
+                            <td>http://localhost/pelita/</td>
+                            <td>Halaman utama dengan kalender & kontak</td>
+                        </tr>
+                        <tr>
+                            <td>Profil Sekolah</td>
+                            <td>http://localhost/pelita/profil-sekolah.html</td>
+                            <td>Sejarah, visi, misi, fasilitas</td>
+                        </tr>
+                        <tr>
+                            <td>Program Jurusan</td>
+                            <td>http://localhost/pelita/jurusan.html</td>
+                            <td>5 program akademik</td>
+                        </tr>
+                        <tr>
+                            <td>Prestasi</td>
+                            <td>http://localhost/pelita/prestasi.html</td>
+                            <td>10+ prestasi sekolah</td>
+                        </tr>
+                        <tr>
+                            <td>Ekstrakurikuler</td>
+                            <td>http://localhost/pelita/ekstrakurikuler.html</td>
+                            <td>20+ kegiatan ekstrakurikuler dengan modal</td>
+                        </tr>
+                        <tr>
+                            <td>Berita</td>
+                            <td>http://localhost/pelita/berita.html</td>
+                            <td>6 artikel berita terbaru</td>
+                        </tr>
+                        <tr>
+                            <td>Kontak Kami</td>
+                            <td>http://localhost/pelita/kontak-kami.html</td>
+                            <td>Form kontak + info kontak</td>
+                        </tr>
+                        <tr>
+                            <td>Daftar Online</td>
+                            <td>http://localhost/pelita/daftar-online.html</td>
+                            <td>Info & timeline pendaftaran</td>
+                        </tr>
+                        <tr>
+                            <td>Alumni</td>
+                            <td>http://localhost/pelita/alumni.html</td>
+                            <td>Feedback alumni + tab galeri</td>
+                        </tr>
+                        <tr>
+                            <td>Galeri</td>
+                            <td>http://localhost/pelita/galeri.html</td>
+                            <td>Galeri foto sekolah (5 kategori)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Admin Panel</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Halaman</th>
+                            <th>URL</th>
+                            <th>Fungsi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dashboard</td>
+                            <td>http://localhost/pelita/admin/</td>
+                            <td>Dashboard utama dengan statistik</td>
+                        </tr>
+                        <tr>
+                            <td>Kelola Berita</td>
+                            <td>http://localhost/pelita/admin/berita.html</td>
+                            <td>Tambah, edit, hapus berita</td>
+                        </tr>
+                        <tr>
+                            <td>Statistik Pengunjung</td>
+                            <td>http://localhost/pelita/admin/pengunjung.html</td>
+                            <td>Analitik pengunjung website</td>
+                        </tr>
+                        <tr>
+                            <td>Feedback & Kontak</td>
+                            <td>http://localhost/pelita/admin/feedback.html</td>
+                            <td>Kelola feedback alumni & kontak</td>
+                        </tr>
+                        <tr>
+                            <td>Prestasi & Ekstrakurikuler</td>
+                            <td>http://localhost/pelita/admin/prestasi.html</td>
+                            <td>Kelola prestasi & ekstrakurikuler (tab system)</td>
+                        </tr>
+                        <tr>
+                            <td>Manajemen User</td>
+                            <td>http://localhost/pelita/admin/users.html</td>
+                            <td>Kelola admin user & role</td>
+                        </tr>
+                        <tr>
+                            <td>Ekstrakurikuler</td>
+                            <td>http://localhost/pelita/admin/ekstrakurikuler.html</td>
+                            <td>CRUD ekstrakurikuler lengkap</td>
+                        </tr>
+                        <tr>
+                            <td>Kelola Kontak</td>
+                            <td>http://localhost/pelita/admin/kontak.html</td>
+                            <td>Kelola kontak masuk dari pengunjung</td>
+                        </tr>
+                        <tr>
+                            <td>Logout</td>
+                            <td>http://localhost/pelita/admin/logout.html</td>
+                            <td>Halaman konfirmasi logout</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Section 6: Testing -->
+            <div class="section">
+                <h2>✅ Tahap 4: Testing & Verifikasi</h2>
+
+                <h3>Test Checklist</h3>
+                <ul class="checklist">
+                    <li>Navbar muncul dengan logo dan menu</li>
+                    <li>Dropdown menu berfungsi (Beranda, Profil)</li>
+                    <li>Semua link navigasi bekerja</li>
+                    <li>Responsive design: test di mobile/tablet</li>
+                    <li>Form kontak bisa diisi dan submit</li>
+                    <li>Modal ekstrakurikuler bisa dibuka & ditutup</li>
+                    <li>Tab alumni bisa di-switch</li>
+                    <li>Admin sidebar navigasi bekerja</li>
+                    <li>Kalender menampilkan hari yang benar</li>
+                    <li>Visitor counter increment</li>
+                </ul>
+
+                <h3>Laporan QA Lengkap</h3>
+                <p>Lihat file: <code>QA_TESTING_REPORT.md</code> untuk detail testing lengkap</p>
+            </div>
+
+            <!-- Section 7: Next Steps -->
+            <div class="section">
+                <h2>🔧 Tahap 5: Backend Integration (Optional)</h2>
+
+                <p>Website saat ini sudah 100% fungsional sebagai frontend. Untuk mengaktifkan database yang penuh:</p>
+
+                <h3>Backend Files yang Perlu Dibuat:</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li><code>config.php</code> - Koneksi database</li>
+                    <li><code>process_contact.php</code> - Proses form kontak</li>
+                    <li><code>process_feedback.php</code> - Proses feedback alumni</li>
+                    <li><code>get_visitors.php</code> - Ambil data pengunjung</li>
+                    <li><code>add_news.php</code> - Tambah berita</li>
+                    <li><code>delete_news.php</code> - Hapus berita</li>
+                    <li>... dan file PHP lainnya sesuai kebutuhan</li>
+                </ul>
+
+                <div class="info-box">
+                    ℹ️ Dokumentasi lengkap untuk backend integration tersedia di <code>README.md</code>
+                </div>
+            </div>
+
+            <!-- Section 8: Troubleshooting -->
+            <div class="section">
+                <h2>❓ Troubleshooting</h2>
+
+                <h3>Q: Halaman tidak muncul / Error 404</h3>
+                <p><strong>Solusi:</strong></p>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Pastikan XAMPP sudah running (Apache hijau)</li>
+                    <li>Pastikan file di: <code>C:\xampp\htdocs\pelita\</code></li>
+                    <li>Cek URL: <code>http://localhost/pelita/</code></li>
+                    <li>Jangan gunakan port 80 untuk program lain</li>
+                </ul>
+
+                <h3>Q: CSS/JavaScript tidak dimuat</h3>
+                <p><strong>Solusi:</strong></p>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Buka F12 → Console untuk lihat error</li>
+                    <li>Pastikan Bootstrap files ada di <code>/css</code> dan <code>/js</code></li>
+                    <li>Clear browser cache (Ctrl+Shift+Delete)</li>
+                    <li>Reload page (Ctrl+F5)</li>
+                </ul>
+
+                <h3>Q: Database tidak bisa diimport</h3>
+                <p><strong>Solusi:</strong></p>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Pastikan MySQL running di XAMPP</li>
+                    <li>Akses phpMyAdmin: <code>http://localhost/phpmyadmin</code></li>
+                    <li>Pastikan file <code>database.sql</code> ada di folder pelita</li>
+                    <li>Cek charset: UTF-8</li>
+                </ul>
+
+                <h3>Q: Gambar/logo tidak muncul</h3>
+                <p><strong>Solusi:</strong></p>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Upload <code>v4.png</code> (logo) ke folder <code>/images</code></li>
+                    <li>Upload <code>gedung.jpg</code> (background) ke folder <code>/images</code></li>
+                    <li>Verifikasi nama file harus exact sama</li>
+                    <li>Cek F12 → Network untuk lihat error loading</li>
+                </ul>
+            </div>
+
+            <!-- Section 9: Support -->
+            <div class="section">
+                <h2>📞 Dukungan & Dokumentasi</h2>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>README.md</strong> - Dokumentasi lengkap project</li>
+                    <li><strong>QA_TESTING_REPORT.md</strong> - Laporan testing detail</li>
+                    <li><strong>GETTING_STARTED.html</strong> - File ini</li>
+                </ul>
+
+                <div class="success-box">
+                    ✅ Jika semua tahap berhasil, website Anda sudah siap digunakan!
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>
+                <strong>SMK Pelita Bandung - Website Admin</strong><br>
+                Desain: RPL SMK Pelita Bandung<br>
+                © 2026 SMK Pelita Bandung. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

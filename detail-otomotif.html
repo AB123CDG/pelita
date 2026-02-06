@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Jurusan Otomotif - SMK Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            max-width: 90%;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #f85549 0%, #d1353f 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-section p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .content-area {
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-left: 5px solid #f85549;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #ffe5e5 0%, #ffcccc 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h5 {
+            color: #f85549;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #f85549;
+        }
+
+        .info-item strong {
+            color: #f85549;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .list-group-custom {
+            list-style: none;
+            padding: 0;
+        }
+
+        .list-group-custom li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .list-group-custom li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #f85549;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .list-group-custom li:last-child {
+            border-bottom: none;
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, #f85549 0%, #d1353f 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 5px 5px 5px 0;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border: 2px solid #f85549;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(248, 85, 73, 0.3);
+            border-color: #d1353f;
+        }
+
+        .feature-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h5 {
+            color: #f85549;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #f85549 0%, #d1353f 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .btn-primary-custom:hover {
+            transform: scale(1.05);
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(135deg, #d1353f 0%, #f85549 100%);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #f85549;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #f85549;
+        }
+
+        .timeline-item h5 {
+            color: #f85549;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .breadcrumb-custom {
+            background: rgba(248, 85, 73, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb-custom a {
+            color: #f85549;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .breadcrumb-custom a:hover {
+            text-decoration: underline;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .equipment-item {
+            background: white;
+            border: 1px solid #f85549;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #f85549;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="jurusan.html">🎓 Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeri.html">📷 Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="berita.html">📰 Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="daftar-online.html">📋 Daftar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <div class="header-section">
+            <h1>🚗 Jurusan Otomotif</h1>
+            <p>Menjadi Teknisi Kendaraan Profesional Bersertifikat</p>
+        </div>
+
+        <div class="content-area">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb-custom">
+                <a href="index.html">Beranda</a> / <a href="jurusan.html">Jurusan</a> / <strong>Otomotif</strong>
+            </div>
+
+            <!-- Informasi Umum -->
+            <h2 class="section-title">📌 Informasi Umum</h2>
+            <div class="info-card">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>👨‍💼 Kepala Program</strong>
+                        Sumarno, S.Pd, M.Eng
+                    </div>
+                    <div class="info-item">
+                        <strong>⏱️ Durasi Studi</strong>
+                        3 Tahun
+                    </div>
+                    <div class="info-item">
+                        <strong>👥 Kapasitas</strong>
+                        110 Siswa/Tahun
+                    </div>
+                    <div class="info-item">
+                        <strong>📅 Penerimaan</strong>
+                        Januari - Juni
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visi & Misi -->
+            <h2 class="section-title">🎯 Visi & Misi Program</h2>
+            <div class="info-card">
+                <h5>🌟 Visi</h5>
+                <p>Menghasilkan tenaga teknisi otomotif profesional yang kompeten, terampil, dan bersertifikat internasional untuk memenuhi kebutuhan industri otomotif nasional dan global.</p>
+                
+                <h5 style="margin-top: 1.5rem;">🎯 Misi</h5>
+                <ul class="list-group-custom">
+                    <li>Menyelenggarakan pendidikan otomotif berkualitas tinggi dengan standar industri</li>
+                    <li>Mengembangkan keahlian teknik kendaraan dan diagnosis mesin modern</li>
+                    <li>Membekali peserta didik dengan sertifikasi kompetensi nasional dan internasional</li>
+                    <li>Menciptakan program magang yang relevan dengan industri otomotif</li>
+                    <li>Menghasilkan lulusan yang siap bekerja di bengkel resmi dan independent</li>
+                </ul>
+            </div>
+
+            <!-- Kompetensi Keahlian -->
+            <h2 class="section-title">📚 Kompetensi Keahlian</h2>
+            <div style="margin-bottom: 2rem;">
+                <h5 style="color: #f85549; font-weight: bold; margin-bottom: 1rem;">Kompetensi Inti yang Dipelajari:</h5>
+                <div>
+                    <span class="badge-custom">Mesin Otomotif 4 Tak</span>
+                    <span class="badge-custom">Mesin Otomotif 2 Tak</span>
+                    <span class="badge-custom">Sistem Kelistrikan</span>
+                    <span class="badge-custom">Servis Berkala</span>
+                    <span class="badge-custom">Diagnosis Kendaraan</span>
+                    <span class="badge-custom">Perbaikan Transmisi</span>
+                    <span class="badge-custom">Sistem Rem & Suspension</span>
+                    <span class="badge-custom">Teknologi Engine Management</span>
+                    <span class="badge-custom">AC & Refrigeration</span>
+                    <span class="badge-custom">Body Repair</span>
+                </div>
+            </div>
+
+            <div class="card-container">
+                <div class="feature-card">
+                    <div class="icon">⚙️</div>
+                    <h5>Mesin & Power</h5>
+                    <p>Menguasai prinsip kerja mesin, overhaul, tuning, dan perawatan sistem tenaga kendaraan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔌</div>
+                    <h5>Sistem Kelistrikan</h5>
+                    <p>Mempelajari sistem pengisian, penyalaan, dan sistem kelistrikan kendaraan modern.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔧</div>
+                    <h5>Diagnosis & Maintenance</h5>
+                    <p>Menggunakan alat diagnostic modern untuk mengidentifikasi dan memperbaiki masalah kendaraan.</p>
+                </div>
+            </div>
+
+            <!-- Mata Pelajaran -->
+            <h2 class="section-title">📖 Mata Pelajaran Utama</h2>
+            <div class="info-card">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Kelas X (Dasar)</h5>
+                        <ul class="list-group-custom">
+                            <li>Pengantar Otomotif</li>
+                            <li>Dasar-dasar Mesin</li>
+                            <li>Keselamatan & K3</li>
+                            <li>Gambar Teknik</li>
+                            <li>Sistem Kelistrikan Dasar</li>
+                            <li>Perawatan Kendaraan Ringan</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Kelas XI (Pengembangan)</h5>
+                        <ul class="list-group-custom">
+                            <li>Mesin Bensin Lanjut</li>
+                            <li>Mesin Diesel</li>
+                            <li>Sistem Injeksi Bahan Bakar</li>
+                            <li>Transmisi & Kopling</li>
+                            <li>Sistem Pendingin & AC</li>
+                            <li>Diagnosis Awal Kendaraan</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <h5>Kelas XII (Spesialisasi)</h5>
+                    <ul class="list-group-custom">
+                        <li>Sistem Engine Management</li>
+                        <li>Diagnosis Kendaraan dengan Alat Scan</li>
+                        <li>Suspension & Steering System</li>
+                        <li>Sistem Rem ABS & DSC</li>
+                        <li>Body Repair & Painting</li>
+                        <li>Praktik Kerja Lapangan (PKL)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Peluang Karir -->
+            <h2 class="section-title">💼 Peluang Karir</h2>
+            <div class="card-container">
+                <div class="feature-card">
+                    <div class="icon">🔧</div>
+                    <h5>Teknisi Kendaraan</h5>
+                    <p>Bekerja di bengkel resmi atau independent sebagai teknisi profesional.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🏭</div>
+                    <h5>Mekanik Dealer</h5>
+                    <p>Bekerja di bengkel dealer resmi mobil dengan fasilitas dan peralatan modern.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📋</div>
+                    <h5>Service Advisor</h5>
+                    <p>Mengelola layanan bengkel dan konsultasi dengan pelanggan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👔</div>
+                    <h5>Bengkel Manager</h5>
+                    <p>Mengelola operasional bengkel dan tim teknisi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🏭</div>
+                    <h5>Quality Control</h5>
+                    <p>Melakukan quality control di industri manufaktur otomotif.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📚</div>
+                    <h5>Instruktur/Trainer</h5>
+                    <p>Menjadi pengajar atau trainer di lembaga training otomotif.</p>
+                </div>
+            </div>
+
+            <!-- Peralatan & Fasilitas -->
+            <h2 class="section-title">🏫 Peralatan & Fasilitas</h2>
+            <div class="info-card">
+                <h5>Workshop Lengkap dengan Peralatan Modern:</h5>
+                <div class="equipment-grid">
+                    <div class="equipment-item">🔧 Car Lift (4 & 2 Tiang)</div>
+                    <div class="equipment-item">🖥️ Engine Diagnostic Scanner</div>
+                    <div class="equipment-item">⚙️ Mesin Latih 4 & 2 Tak</div>
+                    <div class="equipment-item">🔋 Battery Charger & Tester</div>
+                    <div class="equipment-item">⚡ AC Charging Machine</div>
+                    <div class="equipment-item">🌡️ Coolant Flush Machine</div>
+                    <div class="equipment-item">🔩 Power Tools Set</div>
+                    <div class="equipment-item">📊 Multi-Function Tester</div>
+                    <div class="equipment-item">🚗 Demo Vehicles</div>
+                    <div class="equipment-item">📚 Digital Library</div>
+                </div>
+            </div>
+
+            <!-- Partner Industri -->
+            <h2 class="section-title">🏢 Mitra Industri</h2>
+            <div class="info-card">
+                <h5>Bekerja Sama Dengan:</h5>
+                <ul class="list-group-custom">
+                    <li>Dealer Resmi Toyota, Daihatsu, Honda, Nissan</li>
+                    <li>Astra Motor dan Group</li>
+                    <li>Bengkel Independent terkemuka</li>
+                    <li>Pusat Servis Kendaraan Modern</li>
+                    <li>Perusahaan Logistik & Fleet Management</li>
+                    <li>Industri Otomotif & Manufaktur</li>
+                    <li>Training Center Otomotif</li>
+                </ul>
+            </div>
+
+            <!-- Sertifikasi -->
+            <h2 class="section-title">🎓 Sertifikasi</h2>
+            <div class="info-card">
+                <h5>Lulusan akan mendapatkan sertifikasi:</h5>
+                <ul class="list-group-custom">
+                    <li>Sertifikat Kompetensi Nasional (SKN) - Bnsp</li>
+                    <li>Sertifikat Toyota Training (TTA)</li>
+                    <li>Sertifikat Honda Training</li>
+                    <li>Sertifikat Safety & K3</li>
+                    <li>Sertifikat Internasional (jika dipersyaratkan)</li>
+                </ul>
+            </div>
+
+            <!-- Timeline Pendidikan -->
+            <h2 class="section-title">📅 Timeline Pendidikan</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h5>Tahun Pertama (Kelas X)</h5>
+                    <p>Pembelajaran dasar otomotif, keselamatan kerja, dan pengenalan peralatan. Fokus pada pemahaman prinsip dasar mesin dan sistem kendaraan.</p>
+                </div>
+                <div class="timeline-item">
+                    <h5>Tahun Kedua (Kelas XI)</h5>
+                    <p>Pendalaman kompetensi teknik mesin, kelistrikan, dan sistem lanjutan. Mulai praktik di bengkel resmi dan partner industri.</p>
+                </div>
+                <div class="timeline-item">
+                    <h5>Tahun Ketiga (Kelas XII)</h5>
+                    <p>Spesialisasi dan praktik kerja lapangan (PKL) 4 bulan di dealer/bengkel resmi. Persiapan sertifikasi dan memasuki dunia kerja profesional.</p>
+                </div>
+            </div>
+
+            <!-- Persyaratan & Pendaftaran -->
+            <h2 class="section-title">📋 Persyaratan Pendaftaran</h2>
+            <div class="info-card">
+                <ul class="list-group-custom">
+                    <li>Lulusan SMP atau sederajat</li>
+                    <li>Nilai rata-rata SMP minimal 7.0</li>
+                    <li>Lulus tes kesehatan dan psikologi</li>
+                    <li>Tidak buta warna (color blindness test)</li>
+                    <li>Sehat jasmani dan rohani</li>
+                    <li>Memiliki minat kuat di bidang otomotif dan teknologi</li>
+                    <li>Bersedia mengikuti peraturan sekolah dan jam praktik panjang</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; margin-bottom: 2rem;">
+                <p style="font-size: 1.1rem; color: #1a1a2e; margin-bottom: 1rem;">
+                    <strong>Tertarik untuk menjadi Teknisi Otomotif Profesional?</strong>
+                </p>
+                <a href="daftar-online.html" class="btn-primary-custom" style="font-size: 1.1rem; padding: 15px 40px;">
+                    ➜ Daftar Sekarang
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 SMK Pelita Bandung | Desain: RPL SMK Pelita Bandung</p>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

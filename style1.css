@@ -1,0 +1,332 @@
+/* =====================================================
+   ROOT WARNA RESMI LOGO SMK PELITA BANDUNG
+   ===================================================== */
+:root {
+    --hijau: #12a84a;
+    --kuning: #f2e500;
+    --merah: #d7263d;
+    --biru: #1e88e5;
+    --hitam: #0b0b0b;
+    --putih: #ffffff;
+    --abu: rgba(255,255,255,0.85);
+}
+
+/* =====================================================
+   RESET & GLOBAL
+   ===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image: url("gedung.jpg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--putih);
+    overflow-x: hidden;
+}
+
+/* overlay cahaya */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at top,
+            rgba(18,168,74,0.45),
+            rgba(0,0,0,0.92));
+    z-index: -1;
+}
+
+/* =====================================================
+   STRUKTUR UTAMA
+   ===================================================== */
+main {
+    flex: 1;
+    width: 100%;
+}
+
+section {
+    width: 100%;
+    padding: 80px 0;
+}
+
+/* =====================================================
+   CONTAINER STANDAR (ANTI ACAK)
+   ===================================================== */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* =====================================================
+   JUDUL SECTION
+   ===================================================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 32px;
+}
+
+.section-header span {
+    color: var(--kuning);
+}
+
+.section-header p {
+    max-width: 720px;
+    margin: 12px auto 0;
+    opacity: 0.9;
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(10,20,10,0.75);
+    backdrop-filter: blur(12px);
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.navbar a {
+    color: var(--putih);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--kuning);
+    transition: .4s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* =====================================================
+   HERO / BERANDA
+   ===================================================== */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: var(--kuning);
+}
+
+.hero p {
+    margin-top: 18px;
+    opacity: 0.9;
+}
+
+/* =====================================================
+   GRID GLOBAL (JURUSAN, PRESTASI, EKSKUL)
+   ===================================================== */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* =====================================================
+   CARD UNIVERSAL
+   ===================================================== */
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.7);
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 70px rgba(18,168,74,0.6);
+}
+
+.card h3 {
+    color: var(--kuning);
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =====================================================
+   GALERI
+   ===================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* =====================================================
+   BERITA & ALUMNI (LIST RAPI)
+   ===================================================== */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.list-item {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.list-item img {
+    width: 130px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.list-item .text {
+    flex: 1;
+}
+
+/* =====================================================
+   FORM (KONTAK & DAFTAR)
+   ===================================================== */
+.form-wrap {
+    max-width: 600px;
+    margin: auto;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input,
+textarea,
+select,
+button {
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+}
+
+/* =====================================================
+   BUTTON
+   ===================================================== */
+.btn {
+    display: inline-block;
+    padding: 14px 36px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--kuning), var(--merah));
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .4s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+    margin-top: auto;
+    background: rgba(0,0,0,0.9);
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* =====================================================
+   RESPONSIVE (ANTI BERANTAKAN)
+   ===================================================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 16px 20px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .list-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .list-item img {
+        width: 100%;
+        height: 180px;
+    }
+}

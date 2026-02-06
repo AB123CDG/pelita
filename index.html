@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<input lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smk Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url('gedung.jpg.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+            border-radius: 5px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .nav-link.active {
+            background: #ffc107;
+            color: #000 !important;
+        }
+
+        .dropdown-menu {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: none;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-item {
+            color: #fff !important;
+            transition: 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: #ffc107;
+            color: #000 !important;
+        }
+
+        /* Main Container */
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 100%;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-section p {
+            font-size: 1.1rem;
+            margin: 0;
+            opacity: 0.95;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 2rem;
+            min-height: 500px;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: #764ba2;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        /* Card Styling */
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-card h5 {
+            color: #1a1a2e;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Staff Card */
+        .staff-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .staff-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .staff-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .staff-card h6 {
+            color: #1a1a2e;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .staff-card p {
+            color: #667eea;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Facility Card */
+        .facility-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .facility-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .facility-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .facility-card h6 {
+            color: #1a1a2e;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Button Styling */
+        .btn-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .btn-custom:hover {
+            transform: scale(1.05);
+            color: white;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Modal Styling */
+        .modal-content {
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .modal-title {
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Statistics */
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #764ba2;
+            font-weight: 600;
+        }
+
+        /* Maps */
+        .maps-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .maps-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .content-area {
+                padding: 1rem;
+            }
+
+            .nav-link {
+                margin: 0;
+                padding: 8px 10px !important;
+                font-size: 0.9rem;
+            }
+
+            .maps-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">🏠 Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="jurusan.html">🎓 Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeri.html">📷 Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="berita.html">📰 Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestasi.html">🏆 Prestasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ekstrakurikuler.html">🎭 Ekstrakurikuler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak-kami.html">📞 Kontak</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="daftar-online.html">📋 Daftar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="alumni.html">👥 Alumni</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <!-- Header Section -->
+          <marquee direction="left">SELAMAT DATANG DI WEBSITE RESMI SMK PELITA BANDUNG TAHUN 2026</marquee>
+        <div class="header-section">
+            <h1>Smk Pelita Bandung</h1>
+            <p>Membangun Generasi Berkompetensi dan Berakhlak Mulia</p>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- TENTANG SECTION -->
+            <section id="tentang">
+                <h2 class="section-title">🌟 Tentang SMK Pelita Bandung</h2>
+                <div class="info-card">
+                    <h5>Selamat Datang</h5>
+                    <p>
+                        SMK Pelita Bandung adalah sebuah institusi pendidikan yang berkomitmen untuk menghasilkan lulusan yang berkualitas, 
+                        berdisiplin, dan siap menghadapi tantangan dunia kerja. Dengan fasilitas modern dan tenaga pengajar berpengalaman, 
+                        kami mempersiapkan generasi muda untuk menjadi pribadi yang tidak hanya menguasai keahlian, tetapi juga memiliki 
+                        karakter dan akhlak yang baik.
+                    </p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <h5>📌 Visi</h5>
+                            <p>
+                                Menjadi sekolah menengah kejuruan yang terdepan dalam menghasilkan lulusan yang kompeten, 
+                                inovatif, dan berakhlak mulia untuk memenuhi kebutuhan industri dan masyarakat.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <h5>🎯 Misi</h5>
+                            <ul style="margin: 0; padding-left: 20px;">
+                                <li>Menyelenggarakan pendidikan berkualitas dengan fokus pada pengembangan kompetensi</li>
+                                <li>Membangun karakter dan akhlak mulia melalui pendidikan holistik</li>
+                                <li>Menciptakan ekosistem belajar yang mendukung inovasi dan kreativitas</li>
+                                <li>Mempersiapkan lulusan yang siap bekerja dan berwirausaha</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALERI KEGIATAN SECTION -->
+            <section id="galeri-kegiatan" style="margin-top: 2rem;">
+                <h2 class="section-title">📷 Galeri Kegiatan</h2>
+                <div class="info-card">
+                    <p>Jelajahi berbagai kegiatan dan acara menarik di SMK Pelita Bandung.</p>
+                    <a href="galeri.html" class="btn btn-custom">Lihat Galeri Lengkap →</a>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="info-card">
+                            <h6>📸 Kegiatan Belajar</h6>
+                            <p>Dokumentasi kegiatan pembelajaran dan praktik siswa di lab dan workshop.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="info-card">
+                            <h6>🏆 Kompetisi</h6>
+                            <p>Prestasi siswa dalam berbagai lomba dan kompetisi tingkat lokal hingga nasional.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="info-card">
+                            <h6>🎉 Acara Sekolah</h6>
+                            <p>Upacara, perayaan, dan acara khusus di SMK Pelita Bandung sepanjang tahun.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="info-card">
+                            <h6>🤝 Kunjungan Industri</h6>
+                            <p>Pengalaman siswa belajar langsung dari dunia industri dan profesional.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- JURUSAN SECTION -->
+            <section id="jurusan" style="margin-top: 2rem;">
+                <h2 class="section-title">🎓 Program Jurusan</h2>
+                <div class="info-card">
+                    <p>SMK Pelita Bandung menawarkan beberapa program keahlian unggulan yang disesuaikan dengan kebutuhan industri modern.</p>
+                    <a href="jurusan.html" class="btn btn-custom">Lihat Detail Jurusan →</a>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="info-card">
+                            <h5>💻 Rekayasa Perangkat Lunak</h5>
+                            <p><strong>120 Siswa | 8 Guru</strong></p>
+                            <p>Program unggulan untuk menghasilkan programmer profesional yang menguasai web, desktop, mobile, dan cloud computing.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="info-card">
+                            <h5>📊 Perkantoran</h5>
+                            <p><strong>95 Siswa | 6 Guru</strong></p>
+                            <p>Program keahlian administrasi perkantoran dan manajemen bisnis untuk profesional tata usaha.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="info-card">
+                            <h5>🚗 Otomotif</h5>
+                            <p><strong>110 Siswa | 7 Guru</strong></p>
+                            <p>Program mesin dan kelistrikan otomotif untuk menghasilkan teknisi profesional.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="info-card">
+                            <h5>📱 Pemasaran</h5>
+                            <p><strong>105 Siswa | 6 Guru</strong></p>
+                            <p>Program digital marketing dan penjualan untuk profesional pemasaran modern.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STATISTIK SECTION -->
+            <section id="statistik" style="margin-top: 2rem;">
+                <h2 class="section-title">📊 Statistik Sekolah</h2>
+                <div class="info-card">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="stat-box">
+                                <div class="stat-number">430+</div>
+                                <div class="stat-label">Siswa Aktif</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-box">
+                                <div class="stat-number">27</div>
+                                <div class="stat-label">Guru Profesional</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-box">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Ekstrakurikuler</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-box">
+                                <div class="stat-number">100%</div>
+                                <div class="stat-label">Tersertifikasi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFIL SEKOLAH - STAFF SECTION -->
+            <section id="profil-staff" style="margin-top: 2rem;">
+                <h2 class="section-title">👥 Profil Sekolah - Tim Kepemimpinan</h2>
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="staff-card">
+                            <div class="staff-avatar">👨‍💼</div>
+                            <h6>Drs. Ahmad Suryanto, M.Pd</h6>
+                            <p><strong>Kepala Sekolah</strong></p>
+                            <small>Pengalaman: 20 tahun di bidang pendidikan kejuruan</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="staff-card">
+                            <div class="staff-avatar">👩‍💼</div>
+                            <h6>Hj. Siti Nurhaliza, S.Pd</h6>
+                            <p><strong>Wakil Kepala - Kesiswaan</strong></p>
+                            <small>Menangani pembinaan karakter dan disiplin siswa</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="staff-card">
+                            <div class="staff-avatar">👨‍🏫</div>
+                            <h6>Ir. Budi Hartono, M.T</h6>
+                            <p><strong>Wakil Kepala - Kurikulum</strong></p>
+                            <small>Mengembangkan kurikulum sesuai standar industri</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="staff-card">
+                            <div class="staff-avatar">👩‍🏫</div>
+                            <h6>Dr. Rina Wijaya, S.E.</h6>
+                            <p><strong>Wakil Kepala - Sarana/Prasarana</strong></p>
+                            <small>Mengelola fasilitas dan infrastruktur sekolah</small>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="section-subtitle" style="margin-top: 2rem;">👨‍🏫 Guru Pengajar Terbaik</h3>
+                <div class="info-card">
+                    <p>SMK Pelita Bandung didukung oleh 27 guru profesional yang tersertifikasi dan berpengalaman di bidangnya masing-masing.</p>
+                    <div class="row" style="margin-top: 1rem;">
+                        <div class="col-md-4">
+                            <h6>✓ Kompetensi Relevan Industri</h6>
+                            <small>Semua guru memiliki sertifikasi dan pengalaman industri</small>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>✓ Pengembangan Berkelanjutan</h6>
+                            <small>Program pelatihan dan sertifikasi rutin untuk guru</small>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>✓ Dedikasi Tinggi</h6>
+                            <small>Komitmen penuh dalam membimbing dan mendampingi siswa</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FASILITAS SECTION -->
+            <section id="fasilitas" style="margin-top: 2rem;">
+                <h2 class="section-title">🏢 Fasilitas Sekolah</h2>
+                <p style="margin-bottom: 1.5rem; font-size: 1rem; color: #666;">
+                    SMK Pelita Bandung dilengkapi dengan fasilitas lengkap dan modern untuk mendukung proses pembelajaran dan pengembangan keterampilan siswa.
+                </p>
+
+                <div class="row">
+                    <!-- Facility 1 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="facility-card">
+                            <div class="facility-icon"></div>
+                            <h6>Lab Komputer & Programming</h6>
+                            <p>Laboratorium dengan 80+ komputer high-spec untuk pembelajaran pemrograman, database, dan web development.</p>
+                            <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal" onclick="showFacility('lab-komputer')">Baca Selengkapnya →</button>
+                        </div>
+                    </div>
+
+                    <!-- Facility 2 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="facility-card">
+                            <div class="facility-icon"></div>
+                            <h6>Workshop Otomotif</h6>
+                            <p>Bengkel otomotif profesional dilengkapi alat-alat service modern, engine stand, dan diagnostic tools terbaru.</p>
+                            <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal" onclick="showFacility('workshop-otomotif')">Baca Selengkapnya →</button>
+                        </div>
+                    </div>
+
+                    <!-- Facility 3 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="facility-card">
+                            <div class="facility-icon"></div>
+                            <h6>Perpustakaan Digital</h6>
+                            <p>Perpustakaan modern dengan koleksi buku, e-book, dan akses internet unlimited untuk mendukung penelitian siswa.</p>
+                            <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal" onclick="showFacility('perpustakaan')">Baca Selengkapnya →</button>
+                        </div>
+                    </div>
+
+                    <!-- Facility 4 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="facility-card">
+                            <div class="facility-icon"></div>
+                            <h6>Fasilitas Olahraga</h6>
+                            <p>Lapangan olahraga lengkap: futsal, volley, badminton, gym, dan ruang latihan ekstrakurikuler.</p>
+                            <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal" onclick="showFacility('olahraga')">Baca Selengkapnya →</button>
+                        </div>
+                    </div>
+
+                    <!-- Facility 5 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="facility-card">
+                            <div class="facility-icon">🍽️</div>
+                            <h6>Kantin & Asrama</h6>
+                            <p>Kantin sehat dengan menu bergizi, asrama nyaman untuk siswa dari luar kota dengan fasilitas lengkap.</p>
+                            <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal" onclick="showFacility('kantin-asrama')">Baca Selengkapnya →</button>
+                        </div>
+                    </div>
+
+                    <!-- Facility 6 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="facility-card">
+                            <div class="facility-icon"></div>
+                            <h6>Ruang Kelas Modern</h6>
+                            <p>Ruang kelas dilengkapi AC, proyektor, papan tulis digital, dan furniture ergonomis untuk kenyamanan belajar.</p>
+                            <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal" onclick="showFacility('ruang-kelas')">Baca Selengkapnya →</button>
+                        </div>
+                    </div>
+
+                    <!-- Facility 7 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="facility-card">
+                            <div class="facility-icon"></div>
+                            <h6>Lab Perkantoran</h6>
+                            <p>Laboratorium perkantoran dengan peralatan modern: printer, scanner, mesin fotocopy, dan software administrasi.</p>
+                            <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal" onclick="showFacility('lab-perkantoran')">Baca Selengkapnya →</button>
+                        </div>
+                    </div>
+
+                    <!-- Facility 8 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="facility-card">
+                            <div class="facility-icon"></div>
+                            <h6>Transportasi & Parkir</h6>
+                            <p>Armada bus sekolah, area parkir luas dengan keamanan 24 jam, dan ruang tunggu nyaman.</p>
+                            <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal" onclick="showFacility('transportasi')">Baca Selengkapnya →</button>
+                        </div>
+                    </div>
+
+                    <!-- Facility 9 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="facility-card">
+                            <div class="facility-icon"></div>
+                            <h6>Klinik Kesehatan</h6>
+                            <p>Klinik sekolah dengan dokter, perawat, dan fasilitas pertolongan pertama untuk kesehatan siswa.</p>
+                            <button class="btn btn-custom btn-sm" data-bs-toggle="modal" data-bs-target="#facilityModal" onclick="showFacility('klinik')">Baca Selengkapnya →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GOOGLE MAPS SECTION -->
+            <section id="lokasi" style="margin-top: 2rem;">
+                <h2 class="section-title">📍 Lokasi Kami</h2>
+                <div class="info-card">
+                    <h5>SMK Pelita Bandung</h5>
+                    <p><strong>Alamat:</strong> Jl. Pelita No. 1, Bandung, Jawa Barat 40000</p>
+                    <p><strong>Telepon:</strong> (022) 123-4567 | (022) 765-4321</p>
+                    <p><strong>Email:</strong> info@smkpelita.com</p>
+                    <p><strong>Jam Operasional:</strong> Senin - Jumat: 07:00 - 16:30 | Sabtu: 07:00 - 13:00</p>
+                </div>
+                <div class="maps-container">
+                   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2841.772800129179!2d107.64212627317859!3d-6.897005067490358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e7bd5b0a69ff%3A0x6315f9a4bc4a934f!2sSMK%20Pelita%20Bandung!5e1!3m2!1sid!2sid!4v1769443357128!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/oYb7DqZDYuHrCRYM8" class="btn btn-custom">Lihat lokasi Smk Pelita Bandung</a>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 SMK Pelita Bandung | Desain: RPL SMK Pelita Bandung</p>
+        </div>
+    </div>
+
+    <!-- Facility Detail Modal -->
+    <div class="modal fade" id="facilityModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="facilityTitle">Detail Fasilitas</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="facilityContent">
+                    <!-- Konten akan diisi oleh JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data Fasilitas
+        const facilityData = {
+            'lab-komputer': {
+                title: '🖥️ Lab Komputer & Programming',
+                content: `
+                    <h6>📋 DESKRIPSI FASILITAS</h6>
+                    <p>Laboratorium komputer dengan spesifikasi tinggi untuk mendukung pembelajaran pemrograman profesional dan pengembangan aplikasi.</p>
+                    
+                    <h6>🏫 RUANGAN DAN KAPASITAS</h6>
+                    <ul>
+                        <li><strong>Lab Komputer 1 (Lantai 2):</strong> 40 unit komputer, AC sentral, proyektor, whiteboard interaktif</li>
+                        <li><strong>Lab Komputer 2 (Lantai 3):</strong> 40 unit komputer, Server room, WiFi 5GHz dedicated</li>
+                        <li><strong>Server Room:</strong> Dedicated untuk maintenance, backup, dan cloud services</li>
+                        <li><strong>Ruang Teori:</strong> 30 kursi, 3 unit proyektor, AC dan lighting optimal</li>
+                    </ul>
+
+                    <h6>💻 SPESIFIKASI KOMPUTER</h6>
+                    <ul>
+                        <li>Processor: Intel Core i7 Gen 10 / AMD Ryzen 7 5700</li>
+                        <li>RAM: 16GB DDR4</li>
+                        <li>Storage: 512GB SSD</li>
+                        <li>Monitor: 24" Full HD IPS</li>
+                        <li>Sistem Operasi: Windows 11 Pro & Ubuntu Linux 22.04</li>
+                    </ul>
+
+                    <h6>📦 SOFTWARE DEVELOPMENT TOOLS</h6>
+                    <ul>
+                        <li>IDE: Visual Studio 2022, VS Code, IntelliJ IDEA, PyCharm, Eclipse</li>
+                        <li>Database: MySQL 8.0, PostgreSQL 14, Oracle 19c, MongoDB</li>
+                        <li>Framework: Laravel, Django, Spring Boot, React.js, Angular</li>
+                        <li>Server: Apache, Nginx, Tomcat</li>
+                        <li>Version Control: Git, GitHub, GitLab</li>
+                    </ul>
+
+                    <h6>👥 JUMLAH SISWA PER JURUSAN</h6>
+                    <ul>
+                        <li><strong>RPL (Rekayasa Perangkat Lunak):</strong> 120 siswa (3 kelas x 40 siswa)</li>
+                        <li><strong>Jam Pelajaran:</strong> Senin-Jumat, 2-3 jam per hari (praktik)</li>
+                        <li><strong>Rotasi:</strong> Kelas X (Teori), Kelas XI (Aplikasi), Kelas XII (Project)</li>
+                    </ul>
+
+                    <h6>👨‍🏫 GURU PRODUKTIF LAB KOMPUTER</h6>
+                    <ul>
+                        <li><strong>Ir. Reza Firmansyah, M.T.</strong> - Kepala Lab, Pengampu: Web Development</li>
+                        <li><strong>Doni Hermawan, S.Kom</strong> - Desktop & Mobile Programming</li>
+                        <li><strong>Siti Nurjanah, S.Kom</strong> - Database & Cloud Computing</li>
+                        <li><strong>Bambang Sutrisno, S.T</strong> - Network & Linux System Administration</li>
+                    </ul>
+
+                    <h6>⚡ KONEKTIVITAS & INFRASTRUKTUR</h6>
+                    <ul>
+                        <li>Internet: Fiber Optic 200 Mbps Dedicated</li>
+                        <li>WiFi: 5GHz & 2.4GHz, Coverage 100% Lab Area</li>
+                        <li>UPS: 30 kVA untuk backup power</li>
+                        <li>Sistem Keamanan: CCTV 24/7, Access Card</li>
+                    </ul>
+
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                        <p><strong>✅ PENCAPAIAN:</strong></p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li>Juara Nasional LKS Programmer 2024</li>
+                            <li>Sertifikasi Oracle Java & MySQL</li>
+                            <li>Partner dengan perusahaan IT terkemuka</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'workshop-otomotif': {
+                title: '🔧 Workshop Otomotif',
+                content: `
+                    <h6>📋 DESKRIPSI FASILITAS</h6>
+                    <p>Bengkel otomotif profesional standar industri untuk pembelajaran praktik mesin dan kelistrikan kendaraan dengan peralatan modern.</p>
+                    
+                    <h6>🏢 RUANGAN DAN TATA LETAK</h6>
+                    <ul>
+                        <li><strong>Main Workshop:</strong> 400 m², 8 service bay dengan lift hidrolik</li>
+                        <li><strong>Ruang Teori & Simulasi:</strong> 100 m², 40 kursi, AC, proyektor 3D</li>
+                        <li><strong>Gudang Suku Cadang:</strong> 150 m², sistem inventori digital</li>
+                        <li><strong>Ruang Kepala Program:</strong> 30 m², office dengan konsultasi</li>
+                    </ul>
+
+                    <h6>🔧 PERALATAN UTAMA</h6>
+                    <ul>
+                        <li>Lifter Hidrolik 4 Kolom: 5 unit (kapasitas 5 ton each)</li>
+                        <li>Engine Stand & Transmission Test Bench: 4 unit</li>
+                        <li>Diagnostic Tools: OBD II Scanner, Multimeter Digital, Timing Light</li>
+                        <li>Mesin Las: MIG Welder 300A, TIG Welder 200A</li>
+                        <li>Kompresor Udara: Industrial 5HP, 500L capacity</li>
+                        <li>Mesin Bubut & Frais: Untuk komponen precision</li>
+                    </ul>
+
+                    <h6>👥 JUMLAH SISWA PER JURUSAN</h6>
+                    <ul>
+                        <li><strong>Otomotif - Mesin:</strong> 60 siswa (2 kelas)</li>
+                        <li><strong>Otomotif - Kelistrikan:</strong> 50 siswa (1 kelas)</li>
+                        <li><strong>Total:</strong> 110 siswa</li>
+                        <li><strong>Jam Praktik:</strong> 4-6 jam per hari, per grup 15-20 siswa</li>
+                    </ul>
+
+                    <h6>👨‍🏫 GURU PRODUKTIF WORKSHOP OTOMOTIF</h6>
+                    <ul>
+                        <li><strong>H. Suryanto, S.T, M.Eng</strong> - Kepala Workshop, Mesin Otomotif</li>
+                        <li><strong>Adi Wijaya, S.T</strong> - Sistem Kelistrikan Kendaraan</li>
+                        <li><strong>Tri Cahyo Wibowo</strong> - Teknisi Berpengalaman (20 thn di industri)</li>
+                        <li><strong>Hendra Kusuma</strong> - Asisten Teknisi Laboratorium</li>
+                    </ul>
+
+                    <h6>🛠️ TOOLS & PERALATAN HAND TOOLS</h6>
+                    <ul>
+                        <li>Socket Set: 20+ set lengkap SAE dan Metric</li>
+                        <li>Wrench Set: Adjustable, Fixed, Pipe Wrench</li>
+                        <li>Screwdriver Set: Phillips, Flathead, Torx</li>
+                        <li>Measuring Tools: Micrometer, Vernier Caliper, Dial Indicator</li>
+                    </ul>
+
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                        <p><strong>✅ PENCAPAIAN & SERTIFIKASI:</strong></p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li>Sertifikasi Internasional IMVP (Intake Manifold Vacuum Pump)</li>
+                            <li>Partnership dengan Suzuki, Daihatsu, Toyota</li>
+                            <li>Lulusan bekerja di bengkel premium dan dealer resmi</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'perpustakaan': {
+                title: '📚 Perpustakaan Digital',
+                content: `
+                    <h6>📋 DESKRIPSI FASILITAS</h6>
+                    <p>Perpustakaan modern dengan koleksi lengkap dan sistem digital untuk mendukung pembelajaran akademik dan pengembangan literasi siswa.</p>
+                    
+                    <h6>🏛️ RUANGAN DAN TATA LETAK</h6>
+                    <ul>
+                        <li><strong>Area Baca Umum:</strong> 200 m², 50 meja baca dengan kursi ergonomis</li>
+                        <li><strong>Ruang Koleksi Referensi:</strong> 100 m², buku-buku panduan dan kamus</li>
+                        <li><strong>Ruang Digital:</strong> 80 m², 8 komputer workstation, WiFi dedicated</li>
+                        <li><strong>Ruang Diskusi Kelompok:</strong> 3 ruangan kecil dengan whiteboard</li>
+                        <li><strong>Ruang Multimedia:</strong> 60 m², proyektor, speaker system</li>
+                    </ul>
+
+                    <h6>📖 KOLEKSI BUKU & MEDIA</h6>
+                    <ul>
+                        <li><strong>Buku Fisik:</strong> 5000+ judul (Referensi, Teknis, Fiksi, Biografi)</li>
+                        <li><strong>E-Books:</strong> 500+ koleksi digital dengan license</li>
+                        <li><strong>Journal & Majalah:</strong> 50+ judul berkala</li>
+                        <li><strong>Video Pembelajaran:</strong> 300+ video tutorial & dokumenter</li>
+                        <li><strong>DVD & Media Pembelajaran:</strong> 200+ koleksi</li>
+                    </ul>
+
+                    <h6>💻 SISTEM & INFRASTRUKTUR DIGITAL</h6>
+                    <ul>
+                        <li>Library Management System: Integrated dengan LMS sekolah</li>
+                        <li>WiFi: 5GHz, coverage 100%, speed 100 Mbps</li>
+                        <li>Komputer: 8 unit i5, RAM 8GB, 256GB SSD</li>
+                        <li>Scanner: 2 unit A3 untuk digitalisasi dokumen</li>
+                        <li>Printer: 2 unit (B&W + Color)</li>
+                    </ul>
+
+                    <h6>👥 PENGGUNA & STATISTIK</h6>
+                    <ul>
+                        <li><strong>Pengunjung Aktif:</strong> 300-400 siswa per hari</li>
+                        <li><strong>Peminjam Reguler:</strong> 150 siswa & guru per bulan</li>
+                        <li><strong>Rata-rata Peminjaman:</strong> 2-3 buku per siswa per bulan</li>
+                    </ul>
+
+                    <h6>👨‍💼 STAF PERPUSTAKAAN</h6>
+                    <ul>
+                        <li><strong>Ibu Wardah, S.Hum, M.I.Kom</strong> - Kepala Perpustakaan</li>
+                        <li><strong>Suharyanto, S.T</strong> - Pengurus Koleksi Teknis & Digital</li>
+                        <li><strong>Siska Pratama</strong> - Asisten Perpustakaan</li>
+                    </ul>
+
+                    <h6>⏰ JAM LAYANAN</h6>
+                    <ul>
+                        <li><strong>Senin-Jumat:</strong> 07:30 - 16:30 (Istirahat 12:00-13:00)</li>
+                        <li><strong>Sabtu:</strong> 08:00 - 12:00</li>
+                        <li><strong>Libur:</strong> Sesuai kalender akademik</li>
+                    </ul>
+
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                        <p><strong>✅ PENGHARGAAN:</strong></p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li>Perpustakaan Berstandar Internasional</li>
+                            <li>Digitalisasi 100% Koleksi Utama</li>
+                            <li>Kerjasama dengan Perpustakaan Daerah Bandung</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'olahraga': {
+                title: '🏋️ Fasilitas Olahraga',
+                content: `
+                    <h6>📋 DESKRIPSI FASILITAS</h6>
+                    <p>Fasilitas olahraga lengkap dan berstandar kompetisi untuk mendukung pengembangan kesehatan dan prestasi atletik siswa.</p>
+                    
+                    <h6>🏟️ FASILITAS OUTDOOR</h6>
+                    <ul>
+                        <li><strong>Lapangan Futsal:</strong> 40m x 20m, standar internasional, lighting LED</li>
+                        <li><strong>Lapangan Volley:</strong> 18m x 9m, pasir putih premium, net regulasi</li>
+                        <li><strong>Court Badminton:</strong> 2 lapangan 17m x 8.5m, lantai kayu maple</li>
+                        <li><strong>Track Atletik:</strong> 200m dengan pembagian lintasan 8 jalur</li>
+                        <li><strong>Pasir Lompat Jauh:</strong> 8m x 3m, standar UKM</li>
+                        <li><strong>Tiang Lompat Tinggi:</strong> 4 meter set dengan crossing bar</li>
+                        <li><strong>Area Push Up & Sit Up:</strong> Landasan rubber dengan marking</li>
+                    </ul>
+
+                    <h6>🏋️ FASILITAS INDOOR</h6>
+                    <ul>
+                        <li><strong>Ruang Gym:</strong> 200 m², AC sentral, 30+ alat fitness modern</li>
+                        <li><strong>Treadmill:</strong> 5 unit dengan monitor digital</li>
+                        <li><strong>Weight Training:</strong> Barbell set, dumbbell (5kg-40kg), bench press</li>
+                        <li><strong>Cardio Machines:</strong> Elliptical, Stationary Bike, Rowing Machine</li>
+                        <li><strong>Ruang Martial Arts:</strong> 150 m², matting (tatami), mirror walls</li>
+                        <li><strong>Ruang Musik & Tari:</strong> 120 m², mirror, sound system, AC</li>
+                    </ul>
+
+                    <h6>⚽ EKSTRAKURIKULER OLAHRAGA</h6>
+                    <ul>
+                        <li><strong>Futsal:</strong> 50 siswa aktif, latihan 3x seminggu (Selasa, Kamis, Sabtu)</li>
+                        <li><strong>Volley:</strong> 40 siswa (Putra & Putri), juara provinsi 2024</li>
+                        <li><strong>Badminton:</strong> 30 siswa, sertifikasi PBSI</li>
+                        <li><strong>Taekwondo:</strong> 35 siswa, sabuk kuning hingga hitam</li>
+                        <li><strong>Pencak Silat:</strong> 25 siswa, afiliasi IPSI</li>
+                        <li><strong>Basket:</strong> 40 siswa (Putra & Putri)</li>
+                        <li><strong>Tenis Meja:</strong> 20 siswa, meja 8 unit</li>
+                    </ul>
+
+                    <h6>👨‍🏫 PELATIH & PEMBIMBING OLAHRAGA</h6>
+                    <ul>
+                        <li><strong>Budi Santoso, S.Or</strong> - Kepala, Pelatih Futsal & Basket</li>
+                        <li><strong>Eka Wulandari, S.Or</strong> - Pelatih Volley</li>
+                        <li><strong>Ahmad Rizaldi, S.Or</strong> - Pelatih Taekwondo (Sabuk Hitam 2-dan)</li>
+                        <li><strong>Slamet Widodo</strong> - Pelatih Pencak Silat</li>
+                        <li><strong>Yudi Hermawan</strong> - Instruktur Gym & Fitness</li>
+                    </ul>
+
+                    <h6>🏆 PRESTASI & PENGHARGAAN</h6>
+                    <ul>
+                        <li>Juara Provinsi Volley Putri 2024</li>
+                        <li>Runner-up Futsal Nasional LKS 2024</li>
+                        <li>Atlet Taekwondo meraih medali emas PON 2023</li>
+                        <li>Sertifikasi IMGA untuk fasilitas olahraga</li>
+                    </ul>
+
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                        <p><strong>📊 STATISTIK PARTISIPASI:</strong></p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li>Tingkat Partisipasi Ekstrakurikuler: 60% dari total siswa</li>
+                            <li>Juara Kompetisi Tingkat Kota: 5 cabang olahraga</li>
+                            <li>Atletnya melanjutkan ke Perguruan Tinggi Olahraga</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'kantin-asrama': {
+                title: '🍽️ Kantin & Asrama',
+                content: `
+                    <h6>📋 DESKRIPSI FASILITAS</h6>
+                    <p>Kantin sehat dengan menu bergizi dan asrama nyaman untuk siswa dari luar kota dengan standar hidup yang baik.</p>
+                    
+                    <h6>🍽️ KANTIN SEKOLAH</h6>
+                    <ul>
+                        <li><strong>Kapasitas:</strong> 300 siswa per waktu makan</li>
+                        <li><strong>Area Makan:</strong> 400 m², AC sentral, meja-kursi bersih</li>
+                        <li><strong>Dapur Pusat:</strong> 100 m², equipment modern (cooker, oven, mixer)</li>
+                        <li><strong>Standar Higienitas:</strong> Sertifikasi HACCP, inspeksi mingguan</li>
+                    </ul>
+
+                    <h6>📋 MENU SEHAT & HARGA TERJANGKAU</h6>
+                    <ul>
+                        <li><strong>Menu Pokok:</strong> Nasi, Lauk Pauk, Sayuran, Buah</li>
+                        <li><strong>Harga Paket Makan:</strong> Rp 15.000 - 25.000</li>
+                        <li><strong>Menu Spesial:</strong> Hari Jum'at (Paket Premium)</li>
+                        <li><strong>Beverage Station:</strong> Air putih gratis, teh, kopi, jus buah</li>
+                        <li><strong>Jam Operasional:</strong> 06:30-09:00 (Breakfast), 11:30-13:30 (Lunch), 15:00-16:00 (Snack)</li>
+                    </ul>
+
+                    <h6>🏨 ASRAMA SISWA</h6>
+                    <ul>
+                        <li><strong>Kapasitas Total:</strong> 200+ siswa (Asrama Putra & Putri terpisah)</li>
+                        <li><strong>Lokasi:</strong> Kampus utama, walking distance ke kelas</li>
+                        <li><strong>Tipe Kamar:</strong> 4 siswa per kamar dengan fasilitas lengkap</li>
+                        <li><strong>Jumlah Kamar:</strong> 50 kamar putra + 50 kamar putri</li>
+                    </ul>
+
+                    <h6>🏠 FASILITAS KAMAR ASRAMA</h6>
+                    <ul>
+                        <li><strong>Per Kamar:</strong> 4 tempat tidur (kasur + almari), AC, WiFi</li>
+                        <li><strong>Kamar Mandi:</strong> 1 kamar mandi per kamar, water heater, toilet modern</li>
+                        <li><strong>Dekorasi:</strong> Lemari penyimpanan, rak buku, cermin</li>
+                        <li><strong>Kebersihan:</strong> Linen dicuci 2x minggu, cleaning service setiap hari</li>
+                    </ul>
+
+                    <h6>🛠️ FASILITAS UMUM ASRAMA</h6>
+                    <ul>
+                        <li><strong>Ruang Belajar Bersama:</strong> 3 ruang, kapasitas 50 siswa, AC, meja kursi</li>
+                        <li><strong>Dapur Asrama:</strong> Komunal kitchen, oven, microwave, kulkas</li>
+                        <li><strong>Laundry Service:</strong> Pencucian baju 1x minggu, Rp 5.000/kg</li>
+                        <li><strong>Ruang Tamu:</strong> Untuk keluarga yang berkunjung, AC, sofa</li>
+                        <li><strong>Ruang Ganti:</strong> Untuk olahraga atau kegiatan</li>
+                    </ul>
+
+                    <h6>👥 PENGHUNI & ASAL</h6>
+                    <ul>
+                        <li><strong>Siswa dari Luar Kota:</strong> 180 siswa (Cirebon, Garut, Kuningan, Cianjur)</li>
+                        <li><strong>Siswa Lokal Bandung:</strong> 20 siswa (orang tua sibuk/alasan khusus)</li>
+                        <li><strong>Persentase Hunian:</strong> 95-98% kapasitas</li>
+                    </ul>
+
+                    <h6>👨‍💼 STAF ASRAMA & KANTIN</h6>
+                    <ul>
+                        <li><strong>Ibu Sri Hartanti, A.Ma</strong> - Kepala Asrama & Kantin</li>
+                        <li><strong>Bapak Hendra</strong> - Kepala Dapur Kantin (Chef bersertifikat)</li>
+                        <li><strong>Ibu Eka, Ibu Linda</strong> - Petugas Asrama Putri</li>
+                        <li><strong>Bapak Bambang, Bapak Suryanto</strong> - Petugas Asrama Putra</li>
+                        <li><strong>Ibu Siti, Ibu Nurhayati</strong> - Koki Kantin</li>
+                    </ul>
+
+                    <h6>💰 BIAYA ASRAMA & KANTIN</h6>
+                    <ul>
+                        <li><strong>Biaya Asrama:</strong> Rp 350.000/bulan (Kamar, Listrik, Water)</li>
+                        <li><strong>Biaya Kantin Paket:</strong> Rp 300.000/bulan (30 hari x Rp 10.000)</li>
+                        <li><strong>Total Per Siswa:</strong> Rp 650.000/bulan</li>
+                        <li><strong>Fasilitas Tambahan:</strong> WiFi Gratis, Listrik 24 jam, Air Panas</li>
+                    </ul>
+
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                        <p><strong>✅ KEUNGGULAN:</strong></p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li>Sertifikasi Asrama Berstandar Nasional</li>
+                            <li>Menu Bergizi + Sertifikasi HACCP</li>
+                            <li>Keamanan 24/7 dengan Satpam & CCTV</li>
+                            <li>Tingkat Kepuasan Penghuni: 95%</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'ruang-kelas': {
+                title: '🏫 Ruang Kelas Modern',
+                content: `
+                    <h6>📋 DESKRIPSI FASILITAS</h6>
+                    <p>Ruang kelas dirancang ergonomis dengan teknologi pendukung pembelajaran interaktif untuk kenyamanan belajar siswa.</p>
+                    
+                    <h6>🏢 JUMLAH & DISTRIBUSI RUANG KELAS</h6>
+                    <ul>
+                        <li><strong>Total Ruang Kelas:</strong> 20 ruang</li>
+                        <li><strong>Kelas X:</strong> 6 ruang (240 siswa)</li>
+                        <li><strong>Kelas XI:</strong> 7 ruang (280 siswa)</li>
+                        <li><strong>Kelas XII:</strong> 7 ruang (280 siswa)</li>
+                        <li><strong>Kapasitas Per Kelas:</strong> 32-40 siswa</li>
+                    </ul>
+
+                    <h6>🏛️ TATA LETAK GEDUNG</h6>
+                    <ul>
+                        <li><strong>Lantai 1:</strong> Ruang Kepala Sekolah, TU, Perpustakaan, Kantin</li>
+                        <li><strong>Lantai 2:</strong> Kelas X (RPL & Perkantoran) + Lab Komputer 1</li>
+                        <li><strong>Lantai 3:</strong> Kelas XI (Otomotif & Pemasaran) + Lab Komputer 2</li>
+                        <li><strong>Lantai 4:</strong> Kelas XII (semua jurusan) + Ruang BK</li>
+                        <li><strong>Area Terbuka:</strong> 2 teras dengan fasilitas diskusi</li>
+                    </ul>
+
+                    <h6>📐 FASILITAS RUANG KELAS</h6>
+                    <ul>
+                        <li><strong>AC Split:</strong> 2 unit per ruang, suhu 22-24°C optimal</li>
+                        <li><strong>Pencahayaan:</strong> LED Natural 300 Lux, anti silau, menghemat energi</li>
+                        <li><strong>Ventilasi:</strong> Jendela besar menghadap taman, sirkulasi udara alami</li>
+                        <li><strong>Furniture:</strong> Meja-kursi ergonomis (desain dapat disusun)</li>
+                        <li><strong>Papan Tulis:</strong> Whiteboard premium + cork board</li>
+                    </ul>
+
+                    <h6>💻 TEKNOLOGI PEMBELAJARAN</h6>
+                    <ul>
+                        <li><strong>Proyektor:</strong> Smart Projector (3000 lumens) dengan USB/HDMI/WiFi</li>
+                        <li><strong>Layar Proyeksi:</strong> 120" motorized screen (dapat disesuaikan)</li>
+                        <li><strong>Sound System:</strong> Speaker ceiling + mic wireless untuk guru</li>
+                        <li><strong>Interactive Board:</strong> 3 ruang punya smart board touch 65"</li>
+                        <li><strong>WiFi:</strong> 5GHz dedicated + 2.4GHz backup per ruang</li>
+                    </ul>
+
+                    <h6>📚 PERLENGKAPAN PEMBELAJARAN</h6>
+                    <ul>
+                        <li><strong>Lemari Penyimpanan:</strong> 2 unit per kelas (untuk media pembelajaran)</li>
+                        <li><strong>Rak Buku:</strong> 1 unit dengan koleksi buku referensi</li>
+                        <li><strong>Papan Administrasi:</strong> Untuk jadwal, pengumuman, absensi</li>
+                        <li><strong>Jam Dinding:</strong> Digital dengan system bunyi otomatis</li>
+                    </ul>
+
+                    <h6>👥 RASIO SISWA-GURU & JAM BELAJAR</h6>
+                    <ul>
+                        <li><strong>Rasio Siswa per Guru:</strong> 1 guru : 32 siswa (optimal)</li>
+                        <li><strong>Jam Masuk:</strong> 07:00 WIB (Upacara 15 menit)</li>
+                        <li><strong>Jam Pulang:</strong> 14:00 WIB (Kelas X), 15:00 WIB (Kelas XI-XII)</li>
+                        <li><strong>Jam Istirahat:</strong> 09:15-09:30 (Pagi), 11:45-12:45 (Siang)</li>
+                    </ul>
+
+                    <h6>♿ AKSESIBILITAS & KEAMANAN</h6>
+                    <ul>
+                        <li><strong>Tangga:</strong> 2 jalur evakuasi + ramp untuk pengguna kursi roda</li>
+                        <li><strong>Emergency Exit:</strong> Pintu darurat di setiap lantai</li>
+                        <li><strong>Alat Pemadam Kebakaran:</strong> 40 unit spray + selimut pemadam</li>
+                        <li><strong>CCTV:</strong> Monitoring 24/7 di semua ruangan</li>
+                    </ul>
+
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                        <p><strong>✅ SERTIFIKASI & STANDAR:</strong></p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li>Standar SNI Ruang Kelas (Luas, Pencahayaan, Ventilasi)</li>
+                            <li>Sertifikasi Bangunan Green Building</li>
+                            <li>Renovasi Ruang Kelas: Setiap 2 tahun</li>
+                            <li>Kepuasan Siswa & Guru: 93%</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'lab-perkantoran': {
+                title: '🖨️ Lab Perkantoran',
+                content: `
+                    <h6>📋 DESKRIPSI FASILITAS</h6>
+                    <p>Laboratorium perkantoran dengan peralatan profesional untuk pembelajaran administrasi modern yang siap bekerja di industri.</p>
+                    
+                    <h6>🏢 RUANGAN & TATA LETAK</h6>
+                    <ul>
+                        <li><strong>Lab Perkantoran 1:</strong> 80 m², 20 unit workstation, AC sentral</li>
+                        <li><strong>Lab Perkantoran 2:</strong> 60 m², 10 unit workstation + peralatan administrasi</li>
+                        <li><strong>Ruang Teori:</strong> 50 m², 30 kursi, whiteboard, proyektor</li>
+                        <li><strong>Ruang Simulasi Kantor:</strong> Mimicking real office environment</li>
+                    </ul>
+
+                    <h6>🖥️ PERALATAN KANTOR MODERN</h6>
+                    <ul>
+                        <li><strong>Komputer:</strong> 20 unit i5, RAM 8GB, SSD 256GB (Operating System: Windows 11)</li>
+                        <li><strong>Printer Laser:</strong> 2 unit (B&W 40ppm, 20 tray capacity)</li>
+                        <li><strong>Printer Color:</strong> 1 unit (20ppm)</li>
+                        <li><strong>Scanner Professional:</strong> 2 unit (Auto-feeder, Document Management)</li>
+                        <li><strong>Mesin Fotocopy:</strong> 1 unit Canon (Color & B&W, 30ppm)</li>
+                        <li><strong>Mesin Jilid & Pemotong:</strong> Spiral binder + electric cutter</li>
+                        <li><strong>Mesin Kasir POS:</strong> 2 unit untuk simulasi keuangan</li>
+                    </ul>
+
+                    <h6>📊 SOFTWARE APLIKASI BISNIS</h6>
+                    <ul>
+                        <li><strong>Office Suite:</strong> Microsoft Office 365 (Word, Excel, PowerPoint, Access)</li>
+                        <li><strong>Accounting Software:</strong> MYOB, Accurate, PAYJOO</li>
+                        <li><strong>Sistem Administrasi:</strong> Software manajemen surat & dokumen</li>
+                        <li><strong>ERP System:</strong> SAP Learning Edition (Enterprise Resource Planning)</li>
+                        <li><strong>Database:</strong> MySQL, MS SQL Server (untuk practice)</li>
+                        <li><strong>Communication Tools:</strong> Zoom, Teams, Google Workspace</li>
+                    </ul>
+
+                    <h6>👥 JUMLAH SISWA & JADWAL</h6>
+                    <ul>
+                        <li><strong>Jurusan Perkantoran:</strong> 95 siswa (2 kelas + 1 half)</li>
+                        <li><strong>Jam Praktik:</strong> Senin-Jumat, 6-8 jam per minggu</li>
+                        <li><strong>Rotasi Grup:</strong> 15-20 siswa per sesi, 2-3 sesi per hari</li>
+                    </ul>
+
+                    <h6>👨‍🏫 GURU PRODUKTIF LAB PERKANTORAN</h6>
+                    <ul>
+                        <li><strong>Ibu Retno Sari, S.E, M.M</strong> - Kepala Lab, Akuntansi & Keuangan</li>
+                        <li><strong>Bapak Hermawan, S.Kom</strong> - Administrasi & Software Office</li>
+                        <li><strong>Ibu Dewi Lestari, S.E</strong> - Sekretaris & Korespondensi</li>
+                        <li><strong>Bapak Aji Wibowo</strong> - Asisten Lab & Teknis Komputer</li>
+                    </ul>
+
+                    <h6>📋 KURIKULUM PRAKTIK</h6>
+                    <ul>
+                        <li><strong>Kelas X:</strong> Dasar Komputer Office, Penggunaan Software Dasar</li>
+                        <li><strong>Kelas XI:</strong> Akuntansi, Manajemen Administrasi, Korespondensi Bisnis</li>
+                        <li><strong>Kelas XII:</strong> Studi Kasus Perusahaan Real, Project-Based Learning</li>
+                    </ul>
+
+                    <h6>🏢 SIMULASI LINGKUNGAN KERJA</h6>
+                    <ul>
+                        <li><strong>Ruang Receptionist:</strong> Meja depan dengan telpon, komputer</li>
+                        <li><strong>Ruang Manager:</strong> Meja kerja dengan filing cabinet</li>
+                        <li><strong>Ruang Accounting:</strong> 3 komputer khusus aplikasi akuntansi</li>
+                        <li><strong>Ruang Rapat:</strong> Meja conference dengan presentasi tools</li>
+                    </ul>
+
+                    <h6>📈 PARTISIPASI INDUSTRI</h6>
+                    <ul>
+                        <li><strong>Magang:</strong> Kerjasama dengan 30+ perusahaan (BPO, Asuransi, Bank)</li>
+                        <li><strong>Guest Lecture:</strong> Expert dari industri 2x per semester</li>
+                        <li><strong>Project Klien:</strong> Mengerjakan project nyata dari UMKM lokal</li>
+                    </ul>
+
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                        <p><strong>✅ PENCAPAIAN LULUSAN:</strong></p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li>95% Lulusan terserap kerja dalam 3 bulan</li>
+                            <li>Sertifikasi Microsoft Office & Accounting Software</li>
+                            <li>Alumni bekerja di Bank BCA, BNI, Asuransi Prudential</li>
+                            <li>Rata-rata Gaji Awal: Rp 3-4 juta per bulan</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'transportasi': {
+                title: '🚌 Transportasi & Parkir',
+                content: `
+                    <h6>📋 DESKRIPSI FASILITAS</h6>
+                    <p>Layanan transportasi dan fasilitas parkir yang aman untuk kenyamanan dan keamanan siswa dan guru setiap hari.</p>
+                    
+                    <h6>🚌 ARMADA BUS SEKOLAH</h6>
+                    <ul>
+                        <li><strong>Total Bus:</strong> 5 unit (Bus Pariwisata Class A)</li>
+                        <li><strong>Merk & Tipe:</strong> Hino Jasabusindo, Mercedes-Benz Travego</li>
+                        <li><strong>Kapasitas Per Bus:</strong> 50-60 kursi penumpang</li>
+                        <li><strong>Kondisi:</strong> Terawat baik, pemeriksaan berkala setiap bulan</li>
+                    </ul>
+
+                    <h6>🎫 FASILITAS BUS</h6>
+                    <ul>
+                        <li><strong>AC:</strong> Double blower, temperatur 18-20°C</li>
+                        <li><strong>WiFi:</strong> 4G LTE hotspot di setiap bus</li>
+                        <li><strong>Entertainment:</strong> TV monitor, DVD player, musik</li>
+                        <li><strong>Kursi:</strong> Reclining seat dengan sandaran kepala</li>
+                        <li><strong>Keamanan:</strong> Airbag, ABS, GPS tracking real-time</li>
+                    </ul>
+
+                    <h6>🛣️ RUTE BUS REGULER & JADWAL</h6>
+                    <ul>
+                        <li><strong>Rute 1 (Pusat Kota):</strong> Alun-alun - Sunyaragi - Kemang - Braga - Sekolah | 45 menit</li>
+                        <li><strong>Rute 2 (Bandung Timur):</strong> Cibadak - Pasir Impun - Cienut - Sekolah | 50 menit</li>
+                        <li><strong>Rute 3 (Bandung Barat):</strong> Cibogo - Rancamanyar - Sariwangi - Sekolah | 40 menit</li>
+                        <li><strong>Rute 4 (Cimahi & Lembang):</strong> Cimahi - Setiabudhi - Lembang - Sekolah | 60 menit</li>
+                        <li><strong>Rute 5 (Garut):</strong> Garut Kota - Tarogong - Limbangan - Bandung - Sekolah | 90 menit</li>
+                        <li><strong>Berangkat:</strong> Pagi 06:00-07:00, Pulang: 14:00 & 15:00</li>
+                    </ul>
+
+                    <h6>👥 PENGGUNA & STATISTIK</h6>
+                    <ul>
+                        <li><strong>Pengguna Aktif:</strong> 250-300 siswa per hari (~70% dari total siswa)</li>
+                        <li><strong>Tarif Bulanan:</strong> Rp 150.000 - 200.000 (tergantung jarak)</li>
+                        <li><strong>Tarif Harian:</strong> Rp 10.000 - 15.000</li>
+                    </ul>
+
+                    <h6>🅿️ AREA PARKIR KENDARAAN</h6>
+                    <ul>
+                        <li><strong>Luas Total:</strong> 5000 m²</li>
+                        <li><strong>Kapasitas Parkir:</strong> 200+ kendaraan (motor & mobil)</li>
+                        <li><strong>Zona Motor:</strong> 150 slots terstruktur & berpenomor</li>
+                        <li><strong>Zona Mobil:</strong> 40 slots dengan marking jelas</li>
+                        <li><strong>Zona Bus:</strong> 10 slots untuk bus tamu & rombongan</li>
+                        <li><strong>Zona Disable:</strong> 5 slots khusus berkebutuhan khusus</li>
+                    </ul>
+
+                    <h6>🛡️ KEAMANAN PARKIR</h6>
+                    <ul>
+                        <li><strong>Satuan Pengaman:</strong> 8 petugas keamanan bertaraf</li>
+                        <li><strong>CCTV:</strong> 15 unit kamera HD, recording 24/7</li>
+                        <li><strong>Gate System:</strong> Otomatis dengan access card (siswa/guru)</li>
+                        <li><strong>Sistem Ticketing:</strong> Registrasi plat nomor otomatis</li>
+                        <li><strong>Asuransi:</strong> Gratis untuk kehilangan di area parkir</li>
+                    </ul>
+
+                    <h6>👨‍💼 STAF TRANSPORTASI & PARKIR</h6>
+                    <ul>
+                        <li><strong>Ibu Yuni Prabandari, S.T</strong> - Kepala Unit Transportasi</li>
+                        <li><strong>Supir Bus:</strong> 5 orang (bersertifikat, pengalaman 5+ tahun)</li>
+                        <li><strong>Kondektur:</strong> 5 orang (keamanan & pelayanan penumpang)</li>
+                        <li><strong>Petugas Parkir:</strong> 8 orang (shift 3 giliran, 24 jam)</li>
+                    </ul>
+
+                    <h6>⚙️ PEMELIHARAAN & OPERASIONAL</h6>
+                    <ul>
+                        <li><strong>Service Bus:</strong> Berkala setiap 5000 km atau 3 bulan</li>
+                        <li><strong>Inspeksi Harian:</strong> Ban, Oli, Rem, Lampu</li>
+                        <li>Asuransi Kendaraan: All Risk Coverage</li>
+                        <li><strong>Bahan Bakar:</strong> Solar berkualitas premium, tangki terpisah</li>
+                    </ul>
+
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                        <p><strong>✅ KEUNGGULAN LAYANAN:</strong></p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li>Tidak ada insiden kecelakaan selama 3 tahun</li>
+                            <li>GPS Tracking real-time (transparansi orang tua)</li>
+                            <li>Staf berkualitas dengan pelatihan keselamatan rutin</li>
+                            <li>Respon cepat untuk masalah teknis (breakdown service)</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'klinik': {
+                title: '🏥 Klinik Kesehatan',
+                content: `
+                    <h6>📋 DESKRIPSI FASILITAS</h6>
+                    <p>Klinik kesehatan sekolah dengan fasilitas lengkap untuk kesejahteraan dan kesehatan preventif siswa dan guru setiap hari.</p>
+                    
+                    <h6>🏥 RUANGAN & FASILITAS</h6>
+                    <ul>
+                        <li><strong>Ruang Tunggu:</strong> 30 m², 15 kursi, AC, magazine</li>
+                        <li><strong>Ruang Pemeriksaan 1:</strong> 20 m², apar lengkap, tempat tidur pemeriksaan</li>
+                        <li><strong>Ruang Pemeriksaan 2:</strong> 15 m², untuk tindakan lanjutan</li>
+                        <li><strong>Ruang Observasi/Istirahat:</strong> 25 m², 4 tempat tidur, AC</li>
+                        <li><strong>Apotek:</strong> 10 m², obat-obatan tersimpan rapi</li>
+                        <li><strong>Area Steril:</strong> untuk injeksi & tindakan medical</li>
+                    </ul>
+
+                    <h6>🩺 PERALATAN MEDIS</h6>
+                    <ul>
+                        <li><strong>Alat Vital Sign:</strong> Tensimeter digital, Termometer, Pulse Oximeter</li>
+                        <li><strong>Timbangan Berat Badan:</strong> Digital (untuk medical checkup berkala)</li>
+                        <li><strong>Alat Pemeriksaan Mata:</strong> Snellen chart, trial frame</li>
+                        <li><strong>Alat Pendukung:</strong> Otoscope (telinga), Spatel lidah, Penlight</li>
+                        <li><strong>Defibrillator (AED):</strong> Automated External Defibrillator (emergency)</li>
+                        <li><strong>Alat Kesehatan Gigi:</strong> Mirror, Explorer, Suction</li>
+                    </ul>
+
+                    <h6>💊 OBAT & PERLENGKAPAN MEDIS</h6>
+                    <ul>
+                        <li><strong>Obat Umum:</strong> Paracetamol, Ibuprofen, Antacid, Antihistamine</li>
+                        <li><strong>Obat Khusus:</strong> Untuk asma, diabetes, hipertensi (stock darurat)</li>
+                        <li><strong>Luka & Balut:</strong> Plester, perban, kassa steril, kapas alkohol</li>
+                        <li><strong>Vaksin & Suntik:</strong> Tetanus, DPT, Influenza (program imunisasi)</li>
+                        <li><strong>Masa Berlaku:</strong> Termonitor, diganti sebelum expired</li>
+                    </ul>
+
+                    <h6>👨‍⚕️ TENAGA MEDIS KLINIK</h6>
+                    <ul>
+                        <li><strong>Dr. Sudarman, M.Kes</strong> - Dokter Umum (Praktik 3x seminggu)</li>
+                        <li><strong>Siti Nurhaliza, S.Kep</strong> - Perawat Full-Time (Ners terlatih)</li>
+                        <li><strong>Cahyadi Wibowo</strong> - Asisten Medis / Paramedis</li>
+                        <li><strong>Konsultasi Ahli:</strong> Dokter Spesialis (gigi, mata, kulit) sesuai kebutuhan</li>
+                    </ul>
+
+                    <h6>📋 LAYANAN KESEHATAN</h6>
+                    <ul>
+                        <li><strong>Pemeriksaan Kesehatan Rutin:</strong> Setiap 6 bulan (tinggi, berat, mata, gigi)</li>
+                        <li><strong>Pertolongan Pertama (First Aid):</strong> Luka, lebam, keseleo, alergi</li>
+                        <li><strong>Rujukan Rumah Sakit:</strong> Kerjasama dengan RS Hasan Sadikin, Santosa</li>
+                        <li><strong>Vaksinasi & Imunisasi:</strong> Program gratis per tahun</li>
+                        <li><strong>Penyuluhan Kesehatan:</strong> Setiap bulan (reproduksi, gizi, mental health)</li>
+                        <li><strong>Tes Kesehatan Masuk:</strong> Untuk calon siswa baru</li>
+                    </ul>
+
+                    <h6>👥 STATISTIK KUNJUNGAN</h6>
+                    <ul>
+                        <li><strong>Rata-rata Kunjungan/Hari:</strong> 30-50 siswa</li>
+                        <li><strong>Alasan Umum:</strong> Pusing, sakit gigi, luka, demam, alergi</li>
+                        <li><strong>Persentase Direktif Pulang:</strong> 20% (kasus serius dirujuk)</li>
+                    </ul>
+
+                    <h6>🔗 KERJASAMA MEDIS</h6>
+                    <ul>
+                        <li><strong>Rumah Sakit Rujukan:</strong> RSUD Hasan Sadikin Bandung (jarak 2 km)</li>
+                        <li><strong>Asuransi Kesehatan:</strong> BPJS Kesehatan & Asuransi Swasta</li>
+                        <li><strong>Home Visit:</strong> Dokter datang ke sekolah setiap 2 minggu</li>
+                    </ul>
+
+                    <h6>⏰ JAM OPERASIONAL</h6>
+                    <ul>
+                        <li><strong>Senin-Jumat:</strong> 07:00 - 16:00 (Istirahat 12:00-13:00)</li>
+                        <li><strong>Sabtu:</strong> 08:00 - 12:00</li>
+                        <li><strong>Libur:</strong> Sesuai kalender akademik (emergency call 24/7)</li>
+                        <li><strong>On-Call Dokter:</strong> Emergency line tersedia</li>
+                    </ul>
+
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #28a745;">
+                        <p><strong>✅ SERTIFIKASI & STANDAR:</strong></p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li>Sertifikasi Klinik Sekolah Kategori A (dari Dinas Kesehatan)</li>
+                            <li>Tenaga Medis Bersertifikat & Terlatih First Aid</li>
+                            <li>Sanitasi 100% Sesuai Standar Kesehatan</li>
+                            <li>Kepuasan Pasien: 98%</li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        // Function untuk menampilkan detail fasilitas
+        function showFacility(facilityId) {
+            const facility = facilityData[facilityId];
+            if (facility) {
+                document.getElementById('facilityTitle').textContent = facility.title;
+                document.getElementById('facilityContent').innerHTML = facility.content;
+            }
+        }
+    </script>
+</body>
+</html>

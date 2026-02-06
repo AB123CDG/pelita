@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smk Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .dropdown-menu {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: none;
+        }
+
+        .dropdown-item {
+            color: #fff !important;
+        }
+
+        .dropdown-item:hover {
+            background: #ffc107;
+            color: #000 !important;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            max-width: 90%;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .berita-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            transition: 0.3s;
+        }
+
+        .berita-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .berita-img {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .berita-content {
+            padding: 1.5rem;
+        }
+
+        .berita-title {
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .berita-date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .berita-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .btn-readmore {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-readmore:hover {
+            transform: scale(1.05);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0 0 15px 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="jurusan.html">🎓 Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeri.html">📷 Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="berita.html">📰 Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestasi.html">🏆 Prestasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ekstrakurikuler.html">🎭 Ekstrakurikuler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak-kami.html">📞 Kontak</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="daftar-online.html">📋 Daftar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="alumni.html">👥 Alumni</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <div class="header-section">
+            <h1>📰 Berita</h1>
+            <p>Informasi Terkini Seputar SMK Pelita</p>
+        </div>
+
+        <div class="content-area">
+            <h2 class="section-title">📢 Berita Terbaru</h2>
+
+            <div class="berita-card">
+                <div class="berita-img">📚</div>
+                <div class="berita-content">
+                    <h3 class="berita-title">SMK Pelita Raih Penghargaan Akreditasi A Tahun 2024</h3>
+                    <p class="berita-date">📅 26 Januari 2024 | 👤 Admin</p>
+                    <p class="berita-text">
+                        Kabar gembira datang untuk SMK Pelita Bandung. Sekolah kami telah meraih status akreditasi A dari 
+                        BAN-S/M untuk periode 2024-2029. Prestasi ini membuktikan dedikasi kami dalam memberikan pendidikan 
+                        berkualitas kepada semua siswa.
+                    </p>
+                    <button class="btn-readmore">Baca Selengkapnya →</button>
+                </div>
+            </div>
+
+            <div class="berita-card">
+                <div class="berita-img">🏆</div>
+                <div class="berita-content">
+                    <h3 class="berita-title">Tim RPL Memenangkan Lomba Kompetensi Siswa Tingkat Nasional</h3>
+                    <p class="berita-date">📅 20 Januari 2024 | 👤 Admin</p>
+                    <p class="berita-text">
+                        Prestasi membanggakan telah diraih oleh siswa-siswi program RPL kami dalam Lomba Kompetensi Siswa 
+                        (LKS) Tingkat Nasional kategori Pemrograman Web. Mereka berhasil mengalahkan 34 peserta dari sekolah 
+                        lain di seluruh Indonesia.
+                    </p>
+                    <button class="btn-readmore">Baca Selengkapnya →</button>
+                </div>
+            </div>
+
+            <div class="berita-card">
+                <div class="berita-img">🎓</div>
+                <div class="berita-content">
+                    <h3 class="berita-title">Pembukaan Program Magang Internasional di Singapura</h3>
+                    <p class="berita-date">📅 15 Januari 2024 | 👤 Admin</p>
+                    <p class="berita-text">
+                        SMK Pelita Bandung membuka kesempatan magang internasional bagi siswa kelas XII. Program ini merupakan 
+                        kerjasama dengan PT. Tech Global Singapore. Siswa akan mendapatkan pengalaman bekerja langsung di industri 
+                        teknologi terkemuka.
+                    </p>
+                    <button class="btn-readmore">Baca Selengkapnya →</button>
+                </div>
+            </div>
+
+            <div class="berita-card">
+                <div class="berita-img">🌱</div>
+                <div class="berita-content">
+                    <h3 class="berita-title">Kampanye Green School: SMK Pelita Komit Ramah Lingkungan</h3>
+                    <p class="berita-date">📅 10 Januari 2024 | 👤 Admin</p>
+                    <p class="berita-text">
+                        Sebagai bagian dari komitmen terhadap lingkungan, SMK Pelita Bandung meluncurkan program Green School. 
+                        Inisiatif ini mencakup penghijauan kampus, daur ulang limbah, dan edukasi lingkungan bagi seluruh siswa.
+                    </p>
+                    <button class="btn-readmore">Baca Selengkapnya →</button>
+                </div>
+            </div>
+
+            <div class="berita-card">
+                <div class="berita-img">💼</div>
+                <div class="berita-content">
+                    <h3 class="berita-title">Job Fair 2024: 50+ Perusahaan Merekrut Lulusan SMK Pelita</h3>
+                    <p class="berita-date">📅 5 Januari 2024 | 👤 Admin</p>
+                    <p class="berita-text">
+                        SMK Pelita mengadakan Job Fair dengan menghadirkan 50+ perusahaan terkemuka dari berbagai industri. 
+                        Event ini memberikan kesempatan emas bagi lulusan kami untuk bertemu langsung dengan perekrut dan 
+                        melamar pekerjaan impian mereka.
+                    </p>
+                    <button class="btn-readmore">Baca Selengkapnya →</button>
+                </div>
+            </div>
+
+            <div class="berita-card">
+                <div class="berita-img">🎉</div>
+                <div class="berita-content">
+                    <h3 class="berita-title">Perayaan Hari Ulang Tahun SMK Pelita ke-19</h3>
+                    <p class="berita-date">📅 1 Januari 2024 | 👤 Admin</p>
+                    <p class="berita-text">
+                        Hari ini SMK Pelita Bandung merayakan ulang tahun ke-19. Acara ini dihadiri oleh kepala dinas pendidikan, 
+                        kepala sekolah dari berbagai sekolah, dan seluruh warga SMK Pelita. Terima kasih telah mendukung perjalanan 
+                        kami selama ini.
+                    </p>
+                    <button class="btn-readmore">Baca Selengkapnya →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 SMK Pelita Bandung | Desain: RPL SMK Pelita Bandung</p>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

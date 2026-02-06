@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smk Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .dropdown-menu {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: none;
+        }
+
+        .dropdown-item {
+            color: #fff !important;
+        }
+
+        .dropdown-item:hover {
+            background: #ffc107;
+            color: #000 !important;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            max-width: 90%;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            padding: 2rem 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            text-align: center;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            border-color: #764ba2;
+        }
+
+        .gallery-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-description {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1rem;
+            min-height: 2.4rem;
+        }
+
+        .btn-detail {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .btn-detail:hover {
+            transform: scale(1.05);
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .category-subtitle {
+            color: #667eea;
+            font-weight: bold;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        /* Modal Styles */
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .modal-title {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-body p {
+            line-height: 1.6;
+        }
+
+        .modal-body h5 {
+            color: #667eea;
+            font-weight: bold;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body ul {
+            list-style-position: inside;
+            padding-left: 0;
+        }
+
+        .modal-body li {
+            padding: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="jurusan.html">🎓 Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="galeri.html">📷 Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="berita.html">📰 Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestasi.html">🏆 Prestasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ekstrakurikuler.html">🎭 Ekstrakurikuler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak-kami.html">📞 Kontak</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="daftar-online.html">📋 Daftar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="alumni.html">👥 Alumni</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <div class="header-section">
+            <h1>🖼️ Galeri</h1>
+            <p>Momen dan Kegiatan di SMK Pelita Bandung</p>
+        </div>
+
+        <div class="content-area">
+            <h2 class="section-title">📸 Galeri Foto</h2>
+
+            <!-- Fasilitas Sekolah -->
+            <h3 class="category-subtitle">🏫 Fasilitas Sekolah</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-icon">🖥️</div>
+                    <div class="gallery-title">Lab Komputer</div>
+                    <div class="gallery-description">Fasilitas laboratorium komputer dengan perangkat modern untuk pembelajaran pemrograman dan teknologi informasi.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">📚</div>
+                    <div class="gallery-title">Perpustakaan</div>
+                    <div class="gallery-description">Perpustakaan lengkap dengan koleksi buku, e-book, dan akses internet untuk mendukung pembelajaran siswa.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🏋️</div>
+                    <div class="gallery-title">Ruang Olahraga</div>
+                    <div class="gallery-description">Ruang olahraga lengkap dengan berbagai peralatan untuk mendukung kegiatan ekstrakurikuler olahraga.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🛠️</div>
+                    <div class="gallery-title">Workshop</div>
+                    <div class="gallery-description">Workshop dilengkapi peralatan modern untuk praktik langsung sesuai dengan kompetensi keahlian masing-masing jurusan.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+            </div>
+
+            <!-- Kegiatan Akademik -->
+            <h3 class="category-subtitle">🎓 Kegiatan Akademik</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-icon">👨‍🎓</div>
+                    <div class="gallery-title">Upacara Bendera</div>
+                    <div class="gallery-description">Kegiatan upacara bendera yang dilaksanakan setiap hari Senin untuk menanamkan nilai-nilai karakter bangsa.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">📖</div>
+                    <div class="gallery-title">KBM di Kelas</div>
+                    <div class="gallery-description">Proses belajar mengajar di kelas yang interaktif dengan metode pembelajaran modern dan berbasis teknologi.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🧪</div>
+                    <div class="gallery-title">Praktikum</div>
+                    <div class="gallery-description">Kegiatan praktikum di laboratorium untuk mengaplikasikan teori yang telah dipelajari dalam perkuliahan.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🏆</div>
+                    <div class="gallery-title">Penghargaan</div>
+                    <div class="gallery-description">Pemberian penghargaan kepada siswa berprestasi dalam bidang akademik maupun non-akademik.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+            </div>
+
+            <!-- Event & Acara -->
+            <h3 class="category-subtitle">🎉 Event & Acara</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-icon">🎊</div>
+                    <div class="gallery-title">Tari Sambut Tamu</div>
+                    <div class="gallery-description">Pertunjukan tari tradisional untuk menyambut tamu-tamu istimewa yang berkunjung ke sekolah.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🎭</div>
+                    <div class="gallery-title">Ekstrakurikuler</div>
+                    <div class="gallery-description">Berbagai kegiatan ekstrakurikuler seperti seni, olahraga, dan klub minat untuk mengembangkan potensi siswa.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🎪</div>
+                    <div class="gallery-title">Pameran Karya</div>
+                    <div class="gallery-description">Pameran hasil karya siswa yang menampilkan kreativitas dan inovasi dalam berbagai bidang keahlian.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🎂</div>
+                    <div class="gallery-title">Perayaan HUT</div>
+                    <div class="gallery-description">Perayaan hari ulang tahun sekolah dengan berbagai kegiatan meriah dan penuh semangat kebersamaan.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+            </div>
+
+            <!-- Prestasi & Kompetisi -->
+            <h3 class="category-subtitle">🏅 Prestasi & Kompetisi</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-icon">🥇</div>
+                    <div class="gallery-title">LKS Nasional</div>
+                    <div class="gallery-description">Lomba Kompetensi Siswa (LKS) tingkat nasional untuk menguji kemampuan dan keahlian siswa SMK.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🥈</div>
+                    <div class="gallery-title">Olimpiade</div>
+                    <div class="gallery-description">Keikutsertaan dalam olimpiade akademik tingkat regional dan nasional oleh siswa berprestasi.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🥉</div>
+                    <div class="gallery-title">Kompetisi Olahraga</div>
+                    <div class="gallery-description">Partisipasi dalam berbagai kompetisi olahraga antar sekolah di tingkat regional dan nasional.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🎖️</div>
+                    <div class="gallery-title">Penghargaan Sekolah</div>
+                    <div class="gallery-description">Berbagai penghargaan yang diraih sekolah dalam akreditasi dan pengakuan institusional lainnya.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+            </div>
+
+            <!-- Komunitas & Organisasi -->
+            <h3 class="category-subtitle">👥 Komunitas & Organisasi</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-icon">🎵</div>
+                    <div class="gallery-title">Paduan Suara</div>
+                    <div class="gallery-description">Tim paduan suara sekolah yang sering tampil dalam berbagai acara dan kompetisi seni musik.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">🎸</div>
+                    <div class="gallery-title">Band</div>
+                    <div class="gallery-description">Kelompok musik band yang terdiri dari siswa berbakat dengan berbagai instrumen dan genre musik.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">💃</div>
+                    <div class="gallery-title">Tari</div>
+                    <div class="gallery-description">Kelompok tari tradisional dan modern yang aktif dalam berbagai pertunjukan dan kompetisi tari.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-icon">⚽</div>
+                    <div class="gallery-title">Futsal</div>
+                    <div class="gallery-description">Tim futsal yang aktif berlatih dan berkompetisi dalam berbagai turnamen futsal tingkat regional.</div>
+                    <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border-radius: 10px; padding: 2rem; text-align: center; margin-top: 2rem;">
+                <h3 style="color: #667eea; font-weight: bold; margin-bottom: 1rem;">🎥 Video & Dokumentasi</h3>
+                <p>Galeri video dan dokumentasi lengkap dapat dilihat di channel YouTube official SMK Pelita Bandung.</p>
+                <a href="#" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 10px 30px; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: 600; margin-top: 1rem;">
+                    ▶️ Kunjungi YouTube Channel
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 SMK Pelita Bandung | Desain: RPL SMK Pelita Bandung</p>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Modal Lab Komputer -->
+    <div class="modal fade" id="modalLabKomputer" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🖥️ Lab Komputer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Lab Komputer SMK Pelita adalah fasilitas pembelajaran terkini yang dirancang khusus untuk mendukung kompetensi keahlian siswa di bidang teknologi informasi.</p>
+                    <h5>Fasilitas:</h5>
+                    <ul>
+                        <li>40 unit komputer dengan spesifikasi tinggi</li>
+                        <li>Sistem jaringan LAN dan WiFi berkecepatan tinggi</li>
+                        <li>Software development tools terbaru (VS Code, Sublime Text, PyCharm)</li>
+                        <li>Database management system (MySQL, Oracle, SQL Server)</li>
+                        <li>Server pembelajaran untuk praktik networking</li>
+                        <li>Proyektor dan smart board untuk presentasi</li>
+                    </ul>
+                    <h5>Kegiatan:</h5>
+                    <ul>
+                        <li>Pembelajaran pemrograman (web, desktop, mobile)</li>
+                        <li>Praktik database dan sistem informasi</li>
+                        <li>Pengembangan aplikasi dan project-based learning</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Perpustakaan -->
+    <div class="modal fade" id="modalPerpustakaan" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📚 Perpustakaan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Perpustakaan SMK Pelita menyediakan koleksi lengkap buku, jurnal, dan e-book untuk mendukung pembelajaran siswa di semua jurusan.</p>
+                    <h5>Koleksi:</h5>
+                    <ul>
+                        <li>Lebih dari 5000 judul buku</li>
+                        <li>Akses e-book dan jurnal digital</li>
+                        <li>Buku referensi teknologi terkini</li>
+                        <li>Majalah dan publikasi berkala</li>
+                    </ul>
+                    <h5>Fasilitas:</h5>
+                    <ul>
+                        <li>Ruang baca nyaman dengan AC dan pencahayaan baik</li>
+                        <li>Komputer dan internet untuk akses digital</li>
+                        <li>Area diskusi dan study group</li>
+                        <li>Loker penyimpanan barang</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ruang Olahraga -->
+    <div class="modal fade" id="modalRuangOlahraga" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🏋️ Ruang Olahraga</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Fasilitas olahraga yang lengkap untuk mendukung kegiatan ekstrakurikuler dan pengembangan karakter siswa melalui olahraga.</p>
+                    <h5>Peralatan & Fasilitas:</h5>
+                    <ul>
+                        <li>Lapangan futsal indoor dengan ukuran standar</li>
+                        <li>Lapangan volley indoor</li>
+                        <li>Lapangan basket outdoor</li>
+                        <li>Ruang fitness dengan peralatan gym modern</li>
+                        <li>Ruang latihan seni bela diri</li>
+                        <li>Lintasan atletik outdoor</li>
+                    </ul>
+                    <h5>Kegiatan:</h5>
+                    <ul>
+                        <li>Ekstrakurikuler olahraga (futsal, volley, basket)</li>
+                        <li>Kompetisi olahraga antar kelas</li>
+                        <li>Pelatihan atletik dan bela diri</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Workshop -->
+    <div class="modal fade" id="modalWorkshop" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🛠️ Workshop</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Workshop dilengkapi dengan peralatan dan mesin modern untuk praktik langsung sesuai dengan kompetensi keahlian setiap jurusan.</p>
+                    <h5>Workshop Jurusan:</h5>
+                    <ul>
+                        <li><strong>RPL:</strong> Server room, networking lab, development tools</li>
+                        <li><strong>Otomotif:</strong> Car lift, diagnostic scanner, engine stand</li>
+                        <li><strong>Perkantoran:</strong> Office simulation room dengan peralatan kantor modern</li>
+                        <li><strong>Pemasaran:</strong> Digital marketing studio dengan peralatan foto/video</li>
+                    </ul>
+                    <h5>Kegiatan Praktik:</h5>
+                    <ul>
+                        <li>Praktikum sesuai kurikulum</li>
+                        <li>Project-based learning</li>
+                        <li>Persiapan sertifikasi kompetensi</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Upacara -->
+    <div class="modal fade" id="modalUpacara" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">👨‍🎓 Upacara Bendera</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Upacara bendera merupakan kegiatan rutin yang dilaksanakan setiap hari Senin pagi untuk menanamkan nilai-nilai nasionalisme dan karakter bangsa.</p>
+                    <h5>Peserta:</h5>
+                    <ul>
+                        <li>Seluruh siswa, guru, dan karyawan sekolah</li>
+                        <li>Pengambilan bendera oleh pasukan upacara pilihan</li>
+                    </ul>
+                    <h5>Manfaat:</h5>
+                    <ul>
+                        <li>Meningkatkan disiplin dan kedisiplinan</li>
+                        <li>Menanamkan semangat nasionalisme</li>
+                        <li>Membangun solidaritas dan kebersamaan</li>
+                        <li>Pembacaan amanat untuk motivasi mingguan</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal KBM -->
+    <div class="modal fade" id="modalKBM" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📖 KBM di Kelas</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Proses belajar mengajar di kelas yang interaktif, inovatif, dan menggunakan berbagai metode pembelajaran modern berbasis teknologi.</p>
+                    <h5>Metode Pembelajaran:</h5>
+                    <ul>
+                        <li>Pembelajaran aktif dan student-centered learning</li>
+                        <li>Penggunaan teknologi dan multimedia</li>
+                        <li>Diskusi, presentasi, dan project-based learning</li>
+                        <li>Integrasi dengan dunia industri nyata</li>
+                    </ul>
+                    <h5>Sarana Pembelajaran:</h5>
+                    <ul>
+                        <li>Ruang kelas modern dengan AC dan pencahayaan baik</li>
+                        <li>Proyektor, smart board, dan peralatan multimedia</li>
+                        <li>Akses internet dan learning management system</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Praktikum -->
+    <div class="modal fade" id="modalPraktikum" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🧪 Praktikum</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Kegiatan praktikum di laboratorium dan workshop untuk mengaplikasikan teori yang telah dipelajari dalam kegiatan belajar mengajar di kelas.</p>
+                    <h5>Jenis Praktikum:</h5>
+                    <ul>
+                        <li>Praktikum sesuai dengan kurikulum dan silabus</li>
+                        <li>Praktikum pemrograman dan coding</li>
+                        <li>Praktikum teknik dan mekanik</li>
+                        <li>Praktikum bisnis dan administrasi</li>
+                    </ul>
+                    <h5>Keuntungan Praktikum:</h5>
+                    <ul>
+                        <li>Aplikasi langsung teori ke praktik</li>
+                        <li>Pengembangan keterampilan teknis</li>
+                        <li>Persiapan untuk dunia kerja</li>
+                        <li>Peningkatan kompetensi profesional</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Penghargaan -->
+    <div class="modal fade" id="modalPenghargaan" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🏆 Penghargaan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Pemberian penghargaan kepada siswa yang berprestasi dalam bidang akademik maupun non-akademik sebagai bentuk apresiasi dan motivasi.</p>
+                    <h5>Kategori Penghargaan:</h5>
+                    <ul>
+                        <li>Siswa berprestasi akademik terbaik per jurusan</li>
+                        <li>Siswa terbaik dalam berbagai kompetisi</li>
+                        <li>Siswa dengan perilaku dan disiplin terbaik</li>
+                        <li>Siswa paling aktif dalam ekstrakurikuler</li>
+                        <li>Penghargaan khusus dan penghargaan prestasi istimewa</li>
+                    </ul>
+                    <h5>Manfaat Penghargaan:</h5>
+                    <ul>
+                        <li>Memotivasi siswa untuk berprestasi lebih baik</li>
+                        <li>Mengakui dan menghargai usaha keras siswa</li>
+                        <li>Membangun semangat kompetisi yang sehat</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tari Sambut -->
+    <div class="modal fade" id="modalTariSambut" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🎊 Tari Sambut Tamu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Pertunjukan tari tradisional yang megah untuk menyambut tamu-tamu istimewa seperti dinas pendidikan, pemerintah, dan stakeholder lainnya.</p>
+                    <h5>Jenis Tarian:</h5>
+                    <ul>
+                        <li>Tari tradisional Sunda</li>
+                        <li>Tari tradisional Jawa</li>
+                        <li>Tari persembahan khusus</li>
+                    </ul>
+                    <h5>Aspek Budaya:</h5>
+                    <ul>
+                        <li>Melestarikan budaya tradisional Indonesia</li>
+                        <li>Menampilkan seni dan kreativitas siswa</li>
+                        <li>Membangun citra sekolah yang positif</li>
+                        <li>Menunjukkan keragaman budaya</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ekstrakurikuler -->
+    <div class="modal fade" id="modalEkstrakurikuler" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🎭 Ekstrakurikuler</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Program ekstrakurikuler yang beragam untuk mengembangkan minat, bakat, dan karakter siswa di luar jam pembelajaran formal.</p>
+                    <h5>Bidang Ekstrakurikuler:</h5>
+                    <ul>
+                        <li>Seni: Tari, musik, teater, melukis</li>
+                        <li>Olahraga: Futsal, volley, basket, pencak silat</li>
+                        <li>Akademik: Debat, olimpiade, robotik</li>
+                        <li>Kepemimpinan: OSIS, pramuka, PMR</li>
+                        <li>Teknologi: Coding club, gaming, digital creation</li>
+                    </ul>
+                    <h5>Manfaat Ekstrakurikuler:</h5>
+                    <ul>
+                        <li>Mengembangkan bakat dan minat siswa</li>
+                        <li>Meningkatkan keterampilan sosial</li>
+                        <li>Membangun kepribadian yang unggul</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pameran -->
+    <div class="modal fade" id="modalPameran" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🎪 Pameran Karya</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Pameran hasil karya siswa yang menampilkan kreativitas, inovasi, dan kemampuan di berbagai bidang keahlian dan seni.</p>
+                    <h5>Jenis Karya yang Dipamerkan:</h5>
+                    <ul>
+                        <li>Aplikasi web dan mobile dari jurusan RPL</li>
+                        <li>Produk otomotif dan modifikasi dari jurusan Otomotif</li>
+                        <li>Campaign marketing dari jurusan Pemasaran</li>
+                        <li>Karya seni dan kreatif dari berbagai kegiatan</li>
+                        <li>Proyek penelitian dan inovasi siswa</li>
+                    </ul>
+                    <h5>Manfaat Pameran:</h5>
+                    <ul>
+                        <li>Menampilkan hasil belajar siswa</li>
+                        <li>Meningkatkan kepercayaan diri siswa</li>
+                        <li>Membangun apresiasi komunitas terhadap SMK</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal HUT -->
+    <div class="modal fade" id="modalHUT" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🎂 Perayaan HUT</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Perayaan hari ulang tahun sekolah dengan berbagai kegiatan meriah yang melibatkan seluruh warga sekolah dan komunitas.</p>
+                    <h5>Rangkaian Kegiatan:</h5>
+                    <ul>
+                        <li>Upacara perayaan HUT dengan solemn</li>
+                        <li>Penyalahaan penghargaan untuk siswa dan guru berprestasi</li>
+                        <li>Pertunjukan seni dari berbagai ekstrakurikuler</li>
+                        <li>Lomba-lomba seru untuk semua siswa</li>
+                        <li>Makan bersama dan kebersamaan</li>
+                    </ul>
+                    <h5>Tujuan Perayaan:</h5>
+                    <ul>
+                        <li>Merayakan pencapaian dan sejarah sekolah</li>
+                        <li>Mempererat ikatan silaturahmi sekolah</li>
+                        <li>Membangun rasa kebanggan dan identitas sekolah</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal LKS -->
+    <div class="modal fade" id="modalLKS" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🥇 LKS Nasional</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Lomba Kompetensi Siswa (LKS) adalah kompetisi tingkat nasional untuk menguji dan mengakui keahlian siswa SMK di berbagai bidang kompetensi.</p>
+                    <h5>Bidang Kompetisi LKS:</h5>
+                    <ul>
+                        <li>Pemrograman Web & Desktop</li>
+                        <li>Network Administration</li>
+                        <li>Automotive Technology</li>
+                        <li>Marketing & Sales</li>
+                        <li>Berbagai bidang keahlian lainnya</li>
+                    </ul>
+                    <h5>Prestasi SMK Pelita:</h5>
+                    <ul>
+                        <li>Peserta aktif dalam LKS tingkat provinsi dan nasional</li>
+                        <li>Ratusan medali dan penghargaan diraih</li>
+                        <li>Mengasah kemampuan siswa yang kompetitif</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Olimpiade -->
+    <div class="modal fade" id="modalOlimpiade" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🥈 Olimpiade</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Keikutsertaan siswa SMK Pelita dalam berbagai olimpiade akademik tingkat regional dan nasional di berbagai mata pelajaran.</p>
+                    <h5>Olimpiade yang Diikuti:</h5>
+                    <ul>
+                        <li>Olimpiade Sains (Matematika, Fisika, Kimia)</li>
+                        <li>Olimpiade Informatika</li>
+                        <li>Olimpiade Ekonomi</li>
+                        <li>Kompetisi Akademik Lainnya</li>
+                    </ul>
+                    <h5>Keuntungan Mengikuti Olimpiade:</h5>
+                    <ul>
+                        <li>Meningkatkan kemampuan akademik siswa</li>
+                        <li>Membangun prestasi dan reputasi sekolah</li>
+                        <li>Persiapan menghadapi tantangan di tingkat lebih tinggi</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Kompetisi Olahraga -->
+    <div class="modal fade" id="modalKompetiOlahraga" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🥉 Kompetisi Olahraga</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Partisipasi aktif siswa SMK Pelita dalam berbagai kompetisi olahraga antar sekolah di tingkat regional dan nasional.</p>
+                    <h5>Cabang Olahraga yang Dikompetisikan:</h5>
+                    <ul>
+                        <li>Futsal (Putra & Putri)</li>
+                        <li>Volley Ball (Putra & Putri)</li>
+                        <li>Basket (Putra & Putri)</li>
+                        <li>Atletik dan Cabang Olahraga Lainnya</li>
+                    </ul>
+                    <h5>Prestasi Olahraga:</h5>
+                    <ul>
+                        <li>Juara dan medali dalam berbagai kompetisi</li>
+                        <li>Pengembangan karakter disiplin melalui olahraga</li>
+                        <li>Membangun kebersamaan dan teamwork</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Penghargaan Sekolah -->
+    <div class="modal fade" id="modalPenghargaanSekolah" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🎖️ Penghargaan Sekolah</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Berbagai penghargaan dan pengakuan yang diraih SMK Pelita Bandung dalam akreditasi dan pengakuan institusional dari pemerintah dan organisasi pendidikan.</p>
+                    <h5>Penghargaan yang Diraih:</h5>
+                    <ul>
+                        <li>Akreditasi A dari BAN-SM</li>
+                        <li>SMK bersertifikat ISO</li>
+                        <li>Penghargaan Sekolah Adiwiyata</li>
+                        <li>Penghargaan Implementasi Pendidikan Karakter</li>
+                        <li>Penghargaan Inovasi Pendidikan</li>
+                    </ul>
+                    <h5>Pencapaian Sekolah:</h5>
+                    <ul>
+                        <li>Lulusan yang terserap kerja tinggi</li>
+                        <li>Kemitraan dengan industri terkemuka</li>
+                        <li>Program pembelajaran yang inovatif dan relevan</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Paduan Suara -->
+    <div class="modal fade" id="modalPaduanSuara" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🎵 Paduan Suara</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Tim paduan suara sekolah yang terdiri dari siswa berbakat yang sering tampil dalam berbagai acara dan kompetisi seni musik.</p>
+                    <h5>Kegiatan Paduan Suara:</h5>
+                    <ul>
+                        <li>Latihan rutin setiap minggu</li>
+                        <li>Pertunjukan dalam upacara dan acara sekolah</li>
+                        <li>Partisipasi dalam kompetisi musik tingkat regional</li>
+                        <li>Penampilan di berbagai event komunitas</li>
+                    </ul>
+                    <h5>Genre Musik:</h5>
+                    <ul>
+                        <li>Musik religius dan nasional</li>
+                        <li>Musik tradisional</li>
+                        <li>Musik kontemporer</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Band -->
+    <div class="modal fade" id="modalBand" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🎸 Band</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Kelompok musik band sekolah yang terdiri dari siswa berbakat dengan berbagai instrumen musik dan genre musik yang variatif.</p>
+                    <h5>Instrumen Musik:</h5>
+                    <ul>
+                        <li>Gitar Elektrik & Gitar Bass</li>
+                        <li>Drum Set</li>
+                        <li>Keyboard & Piano</li>
+                        <li>Vocal/Penyanyi</li>
+                    </ul>
+                    <h5>Genre Musik:</h5>
+                    <ul>
+                        <li>Rock & Metal</li>
+                        <li>Pop & Indie</li>
+                        <li>Funk & Soul</li>
+                        <li>Genre lainnya sesuai kreatifitas</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tari -->
+    <div class="modal fade" id="modalTari" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">💃 Tari</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Kelompok tari sekolah yang mempelajari tari tradisional dan modern dengan aktif tampil dalam pertunjukan dan kompetisi.</p>
+                    <h5>Jenis Tarian:</h5>
+                    <ul>
+                        <li>Tari Tradisional Sunda</li>
+                        <li>Tari Tradisional Jawa</li>
+                        <li>Tari Tradisional Nusantara</li>
+                        <li>Tari Modern & Kontemporer</li>
+                    </ul>
+                    <h5>Penampilan & Kompetisi:</h5>
+                    <ul>
+                        <li>Pertunjukan dalam acara sekolah</li>
+                        <li>Kompetisi tari tingkat regional & nasional</li>
+                        <li>Festival seni dan budaya</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Futsal -->
+    <div class="modal fade" id="modalFutsal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">⚽ Futsal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Deskripsi:</strong> Tim futsal sekolah yang aktif berlatih dan berkompetisi dalam berbagai turnamen futsal tingkat regional dan nasional.</p>
+                    <h5>Tim Futsal:</h5>
+                    <ul>
+                        <li>Tim Putra (Senior & Junior)</li>
+                        <li>Tim Putri</li>
+                        <li>Program pengembangan atlet muda</li>
+                    </ul>
+                    <h5>Kompetisi & Prestasi:</h5>
+                    <ul>
+                        <li>Turnamen futsal tingkat regional</li>
+                        <li>Kompetisi antar sekolah</li>
+                        <li>Prestasi dan medali yang diraih</li>
+                        <li>Pembinaan dan pelatihan profesional</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

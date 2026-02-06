@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smk Pelita Bandung</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('images/gedung.jpg') center/cover fixed;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.65) 0%, rgba(118, 75, 162, 0.65) 100%);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 5px;
+            padding: 8px 15px !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffc107 !important;
+        }
+
+        .dropdown-menu {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border: none;
+        }
+
+        .dropdown-item {
+            color: #fff !important;
+        }
+
+        .dropdown-item:hover {
+            background: #ffc107;
+            color: #000 !important;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            max-width: 90%;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        .section-title {
+            color: #1a1a2e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .jurusan-card {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .jurusan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            border-color: #764ba2;
+        }
+
+        .jurusan-card h3 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .jurusan-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 3px;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .btn-detail {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-detail:hover {
+            transform: scale(1.05);
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .modal-title {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .btn-close-custom {
+            background: white;
+            filter: brightness(0);
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-section h5 {
+            color: #667eea;
+            font-weight: bold;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .detail-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand" href="index.html">
+                <span>SMK Pelita</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="jurusan.html">🎓 Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeri.html">📷 Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="berita.html">📰 Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestasi.html">🏆 Prestasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ekstrakurikuler.html">🎭 Ekstrakurikuler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak-kami.html">📞 Kontak</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="daftar-online.html">📋 Daftar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="alumni.html">👥 Alumni</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <div class="header-section">
+            <h1>🎓 Program Jurusan</h1>
+            <p>Pilih Keahlian Sesuai Minat dan Potensi Anda</p>
+        </div>
+
+        <div class="content-area">
+            <h2 class="section-title">📚 Daftar Program Keahlian</h2>
+
+            <!-- RPL -->
+            <div class="jurusan-card">
+                <h3>💻 Rekayasa Perangkat Lunak</h3>
+                <p><strong>Kepala Program:</strong> Ir. Ahmad Subandi, S.T, M.T</p>
+                <p><strong>Kompetensi Keahlian:</strong></p>
+                <div>
+                    <span class="badge-custom">Pemrograman Web</span>
+                    <span class="badge-custom">Pemrograman Desktop</span>
+                    <span class="badge-custom">Database</span>
+                    <span class="badge-custom">Mobile App</span>
+                    <span class="badge-custom">Cloud Computing</span>
+                </div>
+                <p style="margin-top: 1rem;"><strong>Deskripsi:</strong></p>
+                <p>
+                    Program Rekayasa Perangkat Lunak mempersiapkan siswa untuk menjadi programmer profesional yang mampu mengembangkan aplikasi 
+                    web, desktop, dan mobile dengan standar industri. Siswa akan mempelajari berbagai bahasa pemrograman, 
+                    framework modern, dan best practices dalam software engineering.
+                </p>
+                <p><strong>Peluang Karir:</strong> Programmer, Web Developer, Mobile Developer, System Analyst, IT Consultant</p>
+                <p><strong>Durasi:</strong> 3 Tahun | <strong>Kapasitas:</strong> 120 Siswa/Tahun</p>
+                 <a href="detail-rpl.html" class="detailrpl-card" style="text-decoration: none; color: inherit;">detail</a>
+            </div>
+
+            <!-- Perkantoran -->
+            <div class="jurusan-card">
+                <h3>📊 Perkantoran</h3>
+                <p><strong>Kepala Program:</strong> Siti Nurhaliza, S.E, M.M</p>
+                <p><strong>Kompetensi Keahlian:</strong></p>
+                <div>
+                    <span class="badge-custom">Administrasi Perkantoran</span>
+                    <span class="badge-custom">Akuntansi</span>
+                    <span class="badge-custom">Sekretaris</span>
+                    <span class="badge-custom">Manajemen Proyek</span>
+                    <span class="badge-custom">Office Management</span>
+                </div>
+                <p style="margin-top: 1rem;"><strong>Deskripsi:</strong></p>
+                <p>
+                    Program Perkantoran melatih siswa untuk menguasai administrasi kantor modern, manajemen bisnis, dan layanan administrasi. 
+                    Siswa akan mempelajari sistem filing digital, manajemen data, dan customer service profesional.
+                </p>
+                <p><strong>Peluang Karir:</strong> Admin Kantor, Sekretaris, Staff Accounting, Office Manager, HR Administrator</p>
+                <p><strong>Durasi:</strong> 3 Tahun | <strong>Kapasitas:</strong> 95 Siswa/Tahun</p>
+                <a href="detail-perkantoran.html" class="detailperkantoran-card" style="text-decoration: none; color: inherit;">detail</a>
+            </div>
+
+            <!-- Otomotif -->
+            <div class="jurusan-card">
+                <h3>🚗 Otomotif</h3>
+                <p><strong>Kepala Program:</strong> Sumarno, S.Pd, M.Eng</p>
+                <p><strong>Kompetensi Keahlian:</strong></p>
+                <div>
+                    <span class="badge-custom">Mesin Otomotif</span>
+                    <span class="badge-custom">Sistem Kelistrikan</span>
+                    <span class="badge-custom">Servis Berkala</span>
+                    <span class="badge-custom">Diagnosis Kendaraan</span>
+                    <span class="badge-custom">Teknisi Profesional</span>
+                </div>
+                <p style="margin-top: 1rem;"><strong>Deskripsi:</strong></p>
+                <p>
+                    Program Otomotif mempersiapkan siswa untuk bekerja sebagai teknisi kendaraan profesional di industri otomotif. 
+                    Siswa akan menguasai pengoperasian alat diagnostik, perbaikan mesin, dan maintenance kendaraan modern.
+                </p>
+                <p><strong>Peluang Karir:</strong> Teknisi Kendaraan, Mekanik, Service Advisor, Bengkel Manager, Automotive Engineer</p>
+                <p><strong>Durasi:</strong> 3 Tahun | <strong>Kapasitas:</strong> 110 Siswa/Tahun</p>
+                <a href="detail-otomotif.html" class="detailotomotif-card" style="text-decoration: none; color: inherit;">detail</a>
+            </div>
+
+            <!-- Pemasaran -->
+            <div class="jurusan-card">
+                <h3>📱 Pemasaran</h3>
+                <p><strong>Kepala Program:</strong> Dedi Gunawan, S.Pd</p>
+                <p><strong>Kompetensi Keahlian:</strong></p>
+                <div>
+                    <span class="badge-custom">Digital Marketing</span>
+                    <span class="badge-custom">Social Media Management</span>
+                    <span class="badge-custom">Sales Strategy</span>
+                    <span class="badge-custom">Customer Service</span>
+                    <span class="badge-custom">Branding</span>
+                </div>
+                <p style="margin-top: 1rem;"><strong>Deskripsi:</strong></p>
+                <p>
+                    Program Pemasaran melatih siswa untuk menjadi profesional marketing modern yang menguasai pemasaran digital dan penjualan. 
+                    Siswa akan mempelajari strategi marketing, social media, e-commerce, dan customer relationship management.
+                </p>
+                <p><strong>Peluang Karir:</strong> Marketing Manager, Digital Marketer, Sales Executive, Brand Specialist, E-Commerce Manager</p>
+                <p><strong>Durasi:</strong> 3 Tahun | <strong>Kapasitas:</strong> 105 Siswa/Tahun</p>
+                <a href="detail-pemasaran.html" class="detailpemasaran-card" style="text-decoration: none; color: inherit;">detail</a>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 2rem;">📋 Persyaratan Pendaftaran</h2>
+            <div style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem;">
+                <ul>
+                    <li>Lulusan SMP atau sederajat</li>
+                    <li>Nilai rata-rata SMP minimal 7.0</li>
+                    <li>Lulus tes kesehatan dan psikologi</li>
+                    <li>Tidak buta warna (untuk jurusan tertentu)</li>
+                    <li>Sehat jasmani dan rohani</li>
+                    <li>Bersedia mengikuti peraturan sekolah</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 SMK Pelita Bandung | Desain: RPL SMK Pelita Bandung</p>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Modal RPL -->
+    <div class="modal fade" id="detailRPL" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">💻 Rekayasa Perangkat Lunak</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-section">
+                        <h5>📌 Informasi Umum</h5>
+                        <p><strong>Kepala Program:</strong> Ir. Ahmad Subandi, S.T, M.T</p>
+                        <p><strong>Durasi Studi:</strong> 3 Tahun</p>
+                        <p><strong>Kapasitas:</strong> 120 Siswa/Tahun</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>🎯 Tujuan Program</h5>
+                        <p>Mempersiapkan lulusan yang mampu mengembangkan perangkat lunak berkualitas tinggi dengan menggunakan teknologi terkini dan metodologi profesional dalam industri teknologi informasi.</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>📚 Kompetensi Keahlian</h5>
+                        <ul class="detail-list">
+                            <li>Pemrograman Web (HTML, CSS, JavaScript, PHP, Python)</li>
+                            <li>Pemrograman Desktop (Java, C#, C++)</li>
+                            <li>Database Management (MySQL, Oracle, SQL Server)</li>
+                            <li>Mobile App Development (Android, iOS)</li>
+                            <li>Cloud Computing (AWS, Azure, GCP)</li>
+                            <li>UI/UX Design</li>
+                            <li>Version Control & Git</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>💼 Peluang Karir</h5>
+                        <ul class="detail-list">
+                            <li>Programmer/Developer</li>
+                            <li>Web Developer</li>
+                            <li>Mobile App Developer</li>
+                            <li>System Analyst</li>
+                            <li>IT Consultant</li>
+                            <li>Software Architect</li>
+                            <li>Freelance Developer</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>🏢 Industri & Mitra</h5>
+                        <p>Bekerja sama dengan perusahaan teknologi terkemuka seperti PT Telkom, PT Bank Mandiri, dan startup teknologi lokal untuk kesempatan magang dan penempatan kerja.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <a href="daftar-online.html" class="btn btn-primary">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Perkantoran -->
+    <div class="modal fade" id="detailPerkantoran" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📊 Perkantoran</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-section">
+                        <h5>📌 Informasi Umum</h5>
+                        <p><strong>Kepala Program:</strong> Siti Nurhaliza, S.E, M.M</p>
+                        <p><strong>Durasi Studi:</strong> 3 Tahun</p>
+                        <p><strong>Kapasitas:</strong> 95 Siswa/Tahun</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>🎯 Tujuan Program</h5>
+                        <p>Mempersiapkan lulusan yang kompeten dalam administrasi perkantoran modern dan mampu mengelola operasional kantor dengan efisien dan profesional.</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>📚 Kompetensi Keahlian</h5>
+                        <ul class="detail-list">
+                            <li>Administrasi Perkantoran Modern</li>
+                            <li>Akuntansi Dasar & Lanjut</li>
+                            <li>Korespondensi & Dokumentasi</li>
+                            <li>Manajemen Proyek</li>
+                            <li>Office Management</li>
+                            <li>Customer Service</li>
+                            <li>Penggunaan Software Perkantoran</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>💼 Peluang Karir</h5>
+                        <ul class="detail-list">
+                            <li>Admin Kantor</li>
+                            <li>Sekretaris Eksekutif</li>
+                            <li>Staff Akuntansi</li>
+                            <li>Office Manager</li>
+                            <li>HR Administrator</li>
+                            <li>Reception & Customer Service</li>
+                            <li>Administrative Assistant</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>🏢 Industri & Mitra</h5>
+                        <p>Bekerja sama dengan berbagai perusahaan besar di sektor keuangan, manufaktur, dan layanan untuk memberikan pengalaman praktik yang relevan.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <a href="daftar-online.html" class="btn btn-primary">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Otomotif -->
+    <div class="modal fade" id="detailOtomotif" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">🚗 Otomotif</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-section">
+                        <h5>📌 Informasi Umum</h5>
+                        <p><strong>Kepala Program:</strong> Sumarno, S.Pd, M.Eng</p>
+                        <p><strong>Durasi Studi:</strong> 3 Tahun</p>
+                        <p><strong>Kapasitas:</strong> 110 Siswa/Tahun</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>🎯 Tujuan Program</h5>
+                        <p>Mempersiapkan teknisi otomotif profesional yang mampu melakukan perawatan, perbaikan, dan diagnosis kendaraan modern dengan standar industri internasional.</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>📚 Kompetensi Keahlian</h5>
+                        <ul class="detail-list">
+                            <li>Mesin Otomotif (4 Tak & 2 Tak)</li>
+                            <li>Sistem Kelistrikan Kendaraan</li>
+                            <li>Servis Berkala & Maintenance</li>
+                            <li>Diagnosis Kendaraan Elektronik</li>
+                            <li>Perbaikan Sistem Transmisi</li>
+                            <li>Teknisi Profesional Bersertifikat</li>
+                            <li>Alat Diagnostik Modern</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>💼 Peluang Karir</h5>
+                        <ul class="detail-list">
+                            <li>Teknisi Kendaraan</li>
+                            <li>Mekanik Profesional</li>
+                            <li>Service Advisor</li>
+                            <li>Bengkel Manager</li>
+                            <li>Automotive Engineer</li>
+                            <li>Teknisi Dealer Resmi</li>
+                            <li>Quality Control Automotive</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>🏢 Industri & Mitra</h5>
+                        <p>Bermitra dengan bengkel resmi, dealer mobil, dan perusahaan otomotif terkemuka untuk memberikan pengalaman praktik langsung dengan kendaraan dan peralatan terbaru.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <a href="daftar-online.html" class="btn btn-primary">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pemasaran -->
+    <div class="modal fade" id="detailPemasaran" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📱 Pemasaran</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="Modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-section">
+                        <h5>📌 Informasi Umum</h5>
+                        <p><strong>Kepala Program:</strong> Dedi Gunawan, S.Pd</p>
+                        <p><strong>Durasi Studi:</strong> 3 Tahun</p>
+                        <p><strong>Kapasitas:</strong> 105 Siswa/Tahun</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>🎯 Tujuan Program</h5>
+                        <p>Mempersiapkan profesional marketing yang menguasai pemasaran digital, strategi penjualan, dan customer relationship management di era digital.</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>📚 Kompetensi Keahlian</h5>
+                        <ul class="detail-list">
+                            <li>Digital Marketing & Social Media</li>
+                            <li>Content Strategy & Copywriting</li>
+                            <li>Sales Strategy & Negotiation</li>
+                            <li>Customer Service Excellence</li>
+                            <li>Branding & Brand Management</li>
+                            <li>E-Commerce & Online Business</li>
+                            <li>Market Research & Analytics</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>💼 Peluang Karir</h5>
+                        <ul class="detail-list">
+                            <li>Marketing Manager</li>
+                            <li>Digital Marketer</li>
+                            <li>Sales Executive</li>
+                            <li>Brand Specialist</li>
+                            <li>E-Commerce Manager</li>
+                            <li>Social Media Manager</li>
+                            <li>Business Development Executive</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h5>🏢 Industri & Mitra</h5>
+                        <p>Bekerja sama dengan perusahaan retail, e-commerce, dan agensi marketing untuk memberikan pengalaman praktis dalam kampanye marketing dan penjualan nyata.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <a href="daftar-online.html" class="btn btn-primary">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
